@@ -12,6 +12,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  /* Détection téléphone / tablette : écran tactile sans souris (ni survol, ni pointeur précis) */
+  window.isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+</script>
 <style>
   /* ====== Réglages faciles à modifier ====== */
   :root {
@@ -31,6 +35,7 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; overflow-x: clip; }
   body { overflow-x: clip; }
+  html, body { overscroll-behavior-x: none; }   /* un balayage horizontal ne déclenche pas « page précédente » */
   body {
     margin: 0; color: var(--ink); background: var(--bg);
     font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6;
@@ -655,6 +660,11 @@
   .roadmap { position: fixed; z-index: 55; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); width: min(440px, calc(100vw - 28px)); transform: translate(-50%, calc(100% + 160px)); visibility: hidden; opacity: 0; transition: transform .5s cubic-bezier(.2,.9,.3,1.1), opacity .3s, visibility 0s linear .5s;
     background: #0f172a; color: #e2e8f0; border-radius: 18px; padding: 16px 18px; box-shadow: 0 20px 50px rgba(15,23,42,.5); }
   .roadmap.show { transform: translate(-50%, 0); visibility: visible; opacity: 1; transition: transform .5s cubic-bezier(.2,.9,.3,1.1), opacity .3s, visibility 0s; }
+  .xp-logo { touch-action: manipulation; }
+  .keys { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .keys kbd { min-width: 28px; height: 28px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; background: #fff; border: 1px solid #cbd5e1; border-bottom-width: 3px; font: 600 16px/1 system-ui, sans-serif; color: var(--ink); }
+  .lp-target { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: transform .7s ease-out, color .7s; }
+  .lp-target.lp-on { transform: scale(.97); color: var(--accent); }
   .roadmap h4 { margin: 0 0 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #93c5fd; }
   .roadmap ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
   .roadmap li { display: flex; gap: 10px; font-size: 14px; }
@@ -723,6 +733,10 @@
   .pi-ball::before { inset: 9px 7px 20px 12px; transform: rotate(-25deg); }
   .pi-ball::after { inset: 22px 12px 8px 9px; transform: rotate(35deg); }
   .pi-bin { position: fixed; z-index: 65; right: 26px; bottom: 26px; width: 74px; height: 84px; pointer-events: none; will-change: transform, opacity; }
+  .mail-plane.yellow path:first-child { fill: #fde047; stroke: #a16207; }
+  .mail-plane.yellow path:nth-child(2) { stroke: #a16207; }
+  .mail-plane.yellow path:nth-child(3) { fill: #ca8a04; opacity: .55; }
+  .mail-plane.yellow svg { filter: drop-shadow(0 4px 6px rgba(133,77,14,.3)); }
   .pi-bin svg { display: block; overflow: visible; }
   .pi-bin .lid { transform-box: fill-box; transform-origin: 0% 100%; }
   @media (max-width: 640px) { .pi-bin { right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); } }
@@ -934,11 +948,13 @@
     <h2>Expériences</h2>
     <button class="quest-btn" data-quest="parcours" data-n="1" data-title="Tu as parcouru mes expériences ?" data-badge-name="Chercheur" type="button"></button>
     <div class="xp-list">
-      <div class="xp now reveal"><div class="xp-head"><span class="xp-logo" style="--lc: #2563eb" aria-hidden="true"><b>K</b><img src="logos/kiabi.svg" alt="" loading="lazy" onerror="this.remove()"></span><div class="xp-head-txt"><div class="xp-date">2026 → 2028</div><div class="xp-title">Product Manager, application mobile · KIABI <span class="now-tag">en cours</span></div></div></div><div class="xp-body"><p>Alternance de 2 ans dans l'équipe produit de l'app mobile, sur un rôle 360 entre produit, UX/UI, tech et marketing.</p><ul class="xp-missions"><li>Faire évoluer l'application mobile avec les designers, les développeurs et le marketing</li><li>Prototyper moi-même les idées pour les tester et les faire valider rapidement</li><li>Créer des outils internes pour les PM et les métiers qui gravitent autour</li></ul><div class="xp-more" id="xp-more-1"><div><div class="xp-more-in"><div class="xp-block"><h4>Contexte</h4><p>Équipe produit de l'application mobile KIABI, enseigne de mode familiale. Je travaille au quotidien avec les designers UX/UI, les développeurs et le marketing, en parallèle de mon master Innovation &amp; Design Thinking.</p></div><div class="xp-block"><h4>Missions en détail</h4><ul class="xp-detail"><li><b>Contenus clients vidéo (UGC)</b> : intégrer dans l'app les vidéos publiées avec #Kiabi, dans les fiches produit puis en stories, avec un format « Outfit du lundi » où l'on peut ajouter un produit ou toute la tenue au panier</li><li><b>Veille hebdomadaire</b> : « La veille Hebdo » pour les équipes, organisée par équipe avec un top 3, des pépites, l'actualité IA et les concurrents</li><li><b>Kaisse à outils</b> : KVEILLE, une veille tech à la demande avec des infos vérifiées, et KBench, un benchmark de marques par pays</li><li><b>Outil « Double diamant »</b> : mener une étude produit en 48 h, des hypothèses aux prototypes, tests utilisateurs, user stories et restitution</li><li><b>Prototypage</b> : maquettes et prototypes cliquables pour tester une idée avant de mobiliser les développeurs</li></ul></div><div class="xp-block"><h4>Résultats</h4><ul class="xp-results"><li>Outils internes partagés avec les équipes produit</li><li>Une veille commune chaque semaine pour toutes les équipes</li></ul></div><div class="xp-block"><h4>Outils &amp; compétences</h4><div class="xp-chips"><span>Discovery</span><span>Prototypage</span><span>Tests utilisateurs</span><span>User stories</span><span>Benchmark</span><span>IA générative</span></div></div></div></div></div><button type="button" class="xp-toggle" aria-expanded="false" aria-controls="xp-more-1"><span class="xp-toggle-txt">En savoir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
-      <div class="xp  reveal"><div class="xp-head"><span class="xp-logo" style="--lc: #0f766e" aria-hidden="true"><b>A</b><img src="logos/adeo.svg" alt="" loading="lazy" onerror="this.remove()"></span><div class="xp-head-txt"><div class="xp-date">→ sept. 2026</div><div class="xp-title">Chef de projet RH Transformation &amp; Digitalisation · ADEO Services</div></div></div><div class="xp-body"><p>Alternance au sein des RH : digitaliser et automatiser les processus pour faire gagner du temps aux équipes.</p><ul class="xp-missions"><li>Automatisation de bout en bout de 5 processus RH en Google Apps Script</li><li>66 h 57 gagnées sur la contractualisation, avec les étapes de validation humaine conservées</li><li>Organisation du Drive RH et documentation pour les équipes</li></ul><div class="xp-more" id="xp-more-2"><div><div class="xp-more-in"><div class="xp-block"><h4>Contexte</h4><p>Service RH d'ADEO Services à Ronchin, en alternance pendant mon M2 Ressources Humaines. Objectif : réduire les tâches répétitives et fiabiliser les processus administratifs.</p></div><div class="xp-block"><h4>Missions en détail</h4><ul class="xp-detail"><li><b>Automatisations RH</b> : avenants CDI, congés maternité et paternité, mobilité douce, mécénat, changements d'horaire</li><li><b>Sécurité des flux</b> : les étapes de validation humaine sont conservées sur tous les flux contractuels sensibles</li><li><b>Drive RH</b> : arborescence, conventions de nommage, archivage et gestion des accès conforme RGPD</li><li><b>Onboarding</b> : refonte du parcours d'intégration et réflexion SIRH</li><li><b>Adoption</b> : FAQ et guides pour les équipes RH, puis passation des automatisations avant mon départ</li><li><b>Mémoire de M2</b> : automatisation RH et performance organisationnelle, avec ADEO comme terrain d'étude</li></ul></div><div class="xp-block"><h4>Résultats</h4><ul class="xp-results"><li>66 h 57 gagnées sur la contractualisation</li><li>5 processus RH automatisés et documentés</li></ul></div><div class="xp-block"><h4>Outils &amp; compétences</h4><div class="xp-chips"><span>Google Apps Script</span><span>Google Workspace</span><span>RGPD</span><span>SIRH</span><span>Conduite du changement</span></div></div></div></div></div><button type="button" class="xp-toggle" aria-expanded="false" aria-controls="xp-more-2"><span class="xp-toggle-txt">En savoir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
-      <div class="xp  reveal"><div class="xp-head"><span class="xp-logo" style="--lc: #7c3aed" aria-hidden="true"><b>C</b><img src="logos/comet.svg" alt="" loading="lazy" onerror="this.remove()"></span><div class="xp-head-txt"><div class="xp-date">[ANNÉES]</div><div class="xp-title">Chargé de recrutement tech · Comet</div></div></div><div class="xp-body"><p>Recrutement de profils tech, du sourcing à la proposition.</p><ul class="xp-missions"><li>Sourcing et approche de candidats tech</li><li>Qualification des profils et entretiens de présélection</li><li>Suivi des process avec les managers et les candidats</li></ul><div class="xp-more" id="xp-more-3"><div><div class="xp-more-in"><div class="xp-block"><h4>Contexte</h4><p>[À compléter : équipe, type de profils recrutés, volume]</p></div><div class="xp-block"><h4>Missions en détail</h4><ul class="xp-detail"><li>[À compléter : mission 1]</li><li>[À compléter : mission 2]</li><li>[À compléter : mission 3]</li></ul></div><div class="xp-block"><h4>Résultats</h4><ul class="xp-results"><li>[À compléter : un résultat chiffré]</li></ul></div><div class="xp-block"><h4>Outils &amp; compétences</h4><div class="xp-chips"><span>Sourcing</span><span>Entretiens</span><span>ATS</span><span>Marque employeur</span></div></div></div></div></div><button type="button" class="xp-toggle" aria-expanded="false" aria-controls="xp-more-3"><span class="xp-toggle-txt">En savoir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
-      <div class="xp  reveal"><div class="xp-head"><span class="xp-logo" style="--lc: #ea580c" aria-hidden="true"><b>IM</b><img src="logos/inmotion.svg" alt="" loading="lazy" onerror="this.remove()"></span><div class="xp-head-txt"><div class="xp-date">[ANNÉES]</div><div class="xp-title">Chargé d'admissions · In Motion Education</div></div></div><div class="xp-body"><p>Accompagnement des futurs étudiants, du premier contact à l'inscription.</p><ul class="xp-missions"><li>Entretiens d'admission et conseil sur les formations</li><li>Suivi des dossiers de candidature et relances</li><li>Participation aux événements de recrutement (salons, journées portes ouvertes)</li></ul><div class="xp-more" id="xp-more-4"><div><div class="xp-more-in"><div class="xp-block"><h4>Contexte</h4><p>[À compléter : école, formations concernées]</p></div><div class="xp-block"><h4>Missions en détail</h4><ul class="xp-detail"><li>[À compléter : mission 1]</li><li>[À compléter : mission 2]</li><li>[À compléter : mission 3]</li></ul></div><div class="xp-block"><h4>Résultats</h4><ul class="xp-results"><li>[À compléter : un résultat chiffré]</li></ul></div><div class="xp-block"><h4>Outils &amp; compétences</h4><div class="xp-chips"><span>Conseil</span><span>Suivi de candidatures</span><span>CRM</span><span>Événementiel</span></div></div></div></div></div><button type="button" class="xp-toggle" aria-expanded="false" aria-controls="xp-more-4"><span class="xp-toggle-txt">En savoir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
-      <div class="xp  reveal"><div class="xp-head"><span class="xp-logo" style="--lc: #db2777" aria-hidden="true"><b>AR</b><img src="logos/arjo.svg" alt="" loading="lazy" onerror="this.remove()"></span><div class="xp-head-txt"><div class="xp-date">[ANNÉES]</div><div class="xp-title">Chargé de marketing &amp; communication · ARJO</div></div></div><div class="xp-body"><p>Communication interne et externe, print et digital.</p><ul class="xp-missions"><li>Création de contenus et de supports de communication</li><li>Animation des canaux digitaux</li><li>Appui aux actions marketing et aux événements</li></ul><div class="xp-more" id="xp-more-5"><div><div class="xp-more-in"><div class="xp-block"><h4>Contexte</h4><p>[À compléter : entreprise, équipe, cibles]</p></div><div class="xp-block"><h4>Missions en détail</h4><ul class="xp-detail"><li>[À compléter : mission 1]</li><li>[À compléter : mission 2]</li><li>[À compléter : mission 3]</li></ul></div><div class="xp-block"><h4>Résultats</h4><ul class="xp-results"><li>[À compléter : un résultat chiffré]</li></ul></div><div class="xp-block"><h4>Outils &amp; compétences</h4><div class="xp-chips"><span>Création de contenus</span><span>Réseaux sociaux</span><span>Print</span><span>Événementiel</span></div></div></div></div></div><button type="button" class="xp-toggle" aria-expanded="false" aria-controls="xp-more-5"><span class="xp-toggle-txt">En savoir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+      <div class="xp now reveal"><div class="xp-head"><span class="xp-logo" style="--lc: #2563eb" aria-hidden="true"><b>K</b><img src="logos/kiabi.svg" alt="" loading="lazy" onerror="this.remove()"></span><div class="xp-head-txt"><div class="xp-date">sept. 2026 → aujourd'hui</div><div class="xp-title">Product Manager, application mobile · KIABI <span class="now-tag">en cours</span></div></div></div><div class="xp-body"><p>Alternance de 2 ans dans l'équipe produit de l'app mobile, sur un rôle 360 entre produit, UX/UI, tech et marketing.</p><ul class="xp-missions"><li>Faire évoluer l'application mobile avec les designers, les développeurs et le marketing</li><li>Prototyper moi-même les idées pour les tester et les faire valider rapidement</li><li>Créer des outils internes pour les PM et les métiers qui gravitent autour</li></ul><div class="xp-more" id="xp-more-1"><div><div class="xp-more-in"><div class="xp-block"><h4>Contexte</h4><p>Équipe produit de l'application mobile KIABI. Je travaille au quotidien avec les designers UX/UI, les développeurs et le marketing, en parallèle de mon master Innovation &amp; Design Thinking.</p></div><div class="xp-block"><h4>Missions en détail</h4><ul class="xp-detail"><li><b>Contenus clients vidéo (UGC)</b> : intégrer dans l'app les vidéos publiées avec #Kiabi, dans les fiches produit puis en stories, avec un format « Outfit du lundi » où l'on peut ajouter un produit ou toute la tenue au panier</li><li><b>Veille hebdomadaire</b> : « La veille Hebdo » pour les équipes, organisée par équipe avec un top 3, des pépites, l'actualité IA et les concurrents</li><li><b>Kaisse à outils</b> : KVEILLE, une veille tech à la demande avec des infos vérifiées, et KBench, un benchmark de marques par pays</li><li><b>Outil « Double diamant »</b> : mener une étude produit en 48 h, des hypothèses aux prototypes, tests utilisateurs, user stories et restitution</li><li><b>Prototypage</b> : maquettes et prototypes cliquables pour tester une idée avant de mobiliser les développeurs</li></ul></div><div class="xp-block"><h4>Outils &amp; compétences</h4><div class="xp-chips"><span>Discovery</span><span>Prototypage</span><span>Tests utilisateurs</span><span>User stories</span><span>Benchmark</span><span>IA générative</span></div></div></div></div></div><button type="button" class="xp-toggle" aria-expanded="false" aria-controls="xp-more-1"><span class="xp-toggle-txt">En savoir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+      <div class="xp  reveal"><div class="xp-head"><span class="xp-logo" style="--lc: #0f766e" aria-hidden="true"><b>A</b><img src="logos/adeo.svg" alt="" loading="lazy" onerror="this.remove()"></span><div class="xp-head-txt"><div class="xp-date">sept. 2025 → sept. 2026 · 1 an 1 mois</div><div class="xp-title">Chef de projet RH &amp; Transformation digitale RH · ADEO</div></div></div><div class="xp-body"><p>Alternance à Ronchin : digitaliser et automatiser les pratiques RH pour réduire les frictions opérationnelles.</p><ul class="xp-missions"><li>Cartographie et optimisation des processus RH</li><li>Digitalisation et automatisation de pratiques RH (Google Apps Script)</li><li>Refonte du parcours d'onboarding collaborateurs</li></ul><div class="xp-more" id="xp-more-2"><div><div class="xp-more-in"><div class="xp-block"><h4>Missions en détail</h4><ul class="xp-detail"><li><b>Automatisations RH</b> : avenants CDI, congés maternité et paternité, mobilité douce, mécénat, changements d'horaire, avec les étapes de validation humaine conservées</li><li><b>IA interne</b> : optimisation des contenus RH pour l'IA interne (méthode RAG)</li><li><b>Terrain</b> : entretiens et échanges avec les RH, les managers et les collaborateurs pour identifier les irritants</li><li><b>Outils RH internes</b> : mise en place, optimisation et automatisation, orientées usages, simplification et adoption</li><li><b>Pilotage</b> : tableaux de bord RH (KPIs) pour suivre l'efficacité des dispositifs et faciliter la prise de décision</li><li><b>Documentation</b> : process, guides et supports structurés</li><li><b>Communication</b> : supports pour faciliter l'appropriation des nouveaux dispositifs et outils RH</li><li><b>Ateliers</b> : participation et animation d'ateliers de promotion des solutions et avantages collaborateurs</li></ul></div><div class="xp-block"><h4>Résultats</h4><ul class="xp-results"><li>66 h 57 gagnées sur la contractualisation</li></ul></div><div class="xp-block"><h4>Outils &amp; compétences</h4><div class="xp-chips"><span>Gestion de projet RH</span><span>Stratégie RH</span><span>Google Apps Script</span><span>RAG</span><span>KPIs</span></div></div></div></div></div><button type="button" class="xp-toggle" aria-expanded="false" aria-controls="xp-more-2"><span class="xp-toggle-txt">En savoir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+      <div class="xp  reveal"><div class="xp-head"><span class="xp-logo" style="--lc: #111827" aria-hidden="true"><b>C</b><img src="logos/comet.svg" alt="" loading="lazy" onerror="this.remove()"></span><div class="xp-head-txt"><div class="xp-date">oct. 2024 → juil. 2025 · 10 mois</div><div class="xp-title">Chargé de recrutement · Comet</div></div></div><div class="xp-body"><p>Alternance à Lille : recrutement de profils tech et data, du sourcing à la présentation des candidats.</p><ul class="xp-missions"><li>Sourcing de talents : réseau professionnel et chasse proactive</li><li>Qualification des profils : évaluation des CV, entretiens en appel ou visio, sélection</li><li>Gestion et fidélisation d'un vivier de candidats</li></ul><div class="xp-more" id="xp-more-3"><div><div class="xp-more-in"><div class="xp-block"><h4>Missions en détail</h4><ul class="xp-detail"><li><b>Profils sourcés</b> : Data Engineers, Data Analysts, Data Scientists, développeurs Java, fullstack et front (React, Angular, Vue.js, Svelte), Product Owners, Product Managers, Business Analysts, Cloud DevOps, chefs de projet, testeurs QA</li><li><b>Présentation candidat</b> : CV, compte rendu de qualification et références</li><li><b>Accompagnement</b> : suivi des candidats tout au long du processus de recrutement</li></ul></div><div class="xp-block"><h4>Outils &amp; compétences</h4><div class="xp-chips"><span>Recrutement IT</span><span>Turnover IT</span><span>Jean-michel.io</span><span>Jobboards</span><span>LinkedIn</span><span>HubSpot</span></div></div></div></div></div><button type="button" class="xp-toggle" aria-expanded="false" aria-controls="xp-more-3"><span class="xp-toggle-txt">En savoir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+      <div class="xp  reveal"><div class="xp-head"><span class="xp-logo" style="--lc: #ea580c" aria-hidden="true"><b>IM</b><img src="logos/inmotion.svg" alt="" loading="lazy" onerror="this.remove()"></span><div class="xp-head-txt"><div class="xp-date">sept. 2023 → févr. 2024 · 6 mois</div><div class="xp-title">Conseiller en formation · In Motion Education</div></div></div><div class="xp-body"><p>Alternance à Montpellier : informer et orienter les futurs étudiants sur les formations des écoles.</p><ul class="xp-missions"><li>Accueil téléphonique, orientation et présentation des activités et services</li><li>Première argumentation commerciale sur les formations</li><li>Prise de rendez-vous d'entretiens d'orientation</li></ul><div class="xp-more" id="xp-more-4"><div><div class="xp-more-in"><div class="xp-block"><h4>Missions en détail</h4><ul class="xp-detail"><li><b>Prospects</b> : contacter et renseigner les personnes intéressées par les formations</li><li><b>Échanges</b> : gestion des échanges avec les candidats</li><li><b>CRM</b> : mise à jour des fiches</li><li><b>Dossiers</b> : suivi administratif et vérification des dossiers de candidature</li></ul></div><div class="xp-block"><h4>Outils &amp; compétences</h4><div class="xp-chips"><span>Développement commercial</span><span>Commercial</span><span>CRM</span></div></div></div></div></div><button type="button" class="xp-toggle" aria-expanded="false" aria-controls="xp-more-4"><span class="xp-toggle-txt">En savoir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+      <div class="xp  reveal"><div class="xp-head"><span class="xp-logo" style="--lc: #1e4a72" aria-hidden="true"><b>AR</b><img src="logos/arjo.svg" alt="" loading="lazy" onerror="this.remove()"></span><div class="xp-head-txt"><div class="xp-date">août 2022 → sept. 2023 · 1 an 2 mois</div><div class="xp-title">Chargé de communication &amp; marketing · Arjo</div></div></div><div class="xp-body"><p>Alternance à Roncq, au sein de l'équipe communication et marketing.</p><ul class="xp-missions"><li>Création de campagnes marketing et e-mails commerciaux</li><li>Alimentation et modération des médias sociaux</li><li>Participation à l'élaboration du plan de communication</li></ul><div class="xp-more" id="xp-more-5"><div><div class="xp-more-in"><div class="xp-block"><h4>Missions en détail</h4><ul class="xp-detail"><li><b>Contenus</b> : conception rédaction multi-supports (articles, emails, sites web, blogs, vidéos)</li><li><b>Emailing</b> : production et programmation des e-mails commerciaux, mailing marketing</li><li><b>Acquisition</b> : référencement SEO, suivi et analyse SMO</li><li><b>Pilotage</b> : reportings mensuels et veille digitale</li><li><b>Vidéo</b> : montage vidéo</li></ul></div><div class="xp-block"><h4>Outils &amp; compétences</h4><div class="xp-chips"><span>Salesforce</span><span>Communication</span><span>SEO</span><span>SMO</span><span>Emailing</span><span>Montage vidéo</span></div></div></div></div></div><button type="button" class="xp-toggle" aria-expanded="false" aria-controls="xp-more-5"><span class="xp-toggle-txt">En savoir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+      <div class="xp  reveal"><div class="xp-head"><span class="xp-logo" style="--lc: #64748b" aria-hidden="true"><b>AE</b></span><div class="xp-head-txt"><div class="xp-date">nov. 2020 → janv. 2024 · 3 ans 3 mois</div><div class="xp-title">Auto-entrepreneur</div></div></div><div class="xp-body"><ul class="xp-missions"><li>Création de sites web sous WordPress</li><li>Création de supports de communication</li><li>Création de logos</li></ul><div class="xp-more" id="xp-more-6"><div><div class="xp-more-in"><div class="xp-block"><h4>Outils &amp; compétences</h4><div class="xp-chips"><span>WordPress</span><span>Communication</span><span>Développement commercial</span></div></div></div></div></div><button type="button" class="xp-toggle" aria-expanded="false" aria-controls="xp-more-6"><span class="xp-toggle-txt">En savoir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+      <div class="xp  reveal"><div class="xp-head"><span class="xp-logo" style="--lc: #2b6cb0" aria-hidden="true"><b>360</b><img src="logos/360courtage.svg" alt="" loading="lazy" onerror="this.remove()"></span><div class="xp-head-txt"><div class="xp-date">sept. 2020 → juil. 2021 · 11 mois</div><div class="xp-title">Chargé de communication &amp; marketing · 360COURTAGE</div></div></div><div class="xp-body"><p>Alternance à Lens, centrée sur le marketing digital et LinkedIn.</p><ul class="xp-missions"><li>Suivi et amélioration de la stratégie marketing sur LinkedIn</li><li>Gestion, animation et optimisation de webinaires sur LinkedIn</li><li>Rédaction du contenu des posts</li></ul><div class="xp-more" id="xp-more-7"><div><div class="xp-more-in"><div class="xp-block"><h4>Missions en détail</h4><ul class="xp-detail"><li><b>Newsletters</b> : création sous Sarbacane</li><li><b>Site internet</b> : maintenance sous WordPress</li><li><b>SEO</b> : suivi et amélioration du référencement</li></ul></div><div class="xp-block"><h4>Outils &amp; compétences</h4><div class="xp-chips"><span>Communication</span><span>Marketing digital</span><span>LinkedIn</span><span>Sarbacane</span><span>WordPress</span><span>SEO</span></div></div></div></div></div><button type="button" class="xp-toggle" aria-expanded="false" aria-controls="xp-more-7"><span class="xp-toggle-txt">En savoir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
     </div>
   </section>
 
@@ -975,8 +991,8 @@
       <button class="quest-btn" data-quest="formation" data-n="4" data-title="Tu as consulté ma formation ?" data-badge-name="Stratège" type="button"></button>
       <div class="degrees">
         <div class="card reveal"><strong>Master Management de l'Innovation &amp; Design Thinking</strong><div class="small">USCHOOL · Université Catholique de Lille · 2026–2028</div></div>
-        <div class="card reveal"><strong>Master Ressources Humaines</strong><div class="small">IFAG · [ANNÉES]</div></div>
-        <div class="card reveal"><strong>Master Marketing &amp; Communication Digitale</strong><div class="small">[ÉCOLE] · [ANNÉES]</div></div>
+        <div class="card reveal"><strong>Master Ressources Humaines</strong><div class="small">IFAG</div></div>
+        <div class="card reveal"><strong>Master Marketing &amp; Communication Digitale</strong></div>
       </div>
     </div>
   </section>
@@ -1030,7 +1046,7 @@
     <li><span class="wel-ico" style="--wc: #2563eb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4"/><path d="M12 13v4M9 20h6"/></svg></span><div><b>4 quêtes à valider</b><span>Dans chaque section, clique sur « Valider » pour débloquer une casquette de PM : Chercheur, Analyste, Builder, Stratège.</span></div></li>
     <li><span class="wel-ico" style="--wc: #7c3aed"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M14 10h4M14 14h3M6 16c.8-1.6 2-2.3 3-2.3s2.2.7 3 2.3"/></svg></span><div><b>Des cartes à collectionner</b><span>Clique sur une casquette dans la barre de quête pour découvrir sa carte d'accès.</span></div></li>
     <li><span class="wel-ico" style="--wc: #0d9488"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11.5L22 3l-6.5 18-3.8-7.2z"/><path d="M22 3L11.7 13.8"/></svg></span><div><b>Des avions en papier</b><span>Attrape-les et lance-les. Avec le bouton du menu, fais-les atterrir sur la piste, et bien plus… Regarde les boutons !</span></div></li>
-    <li><span class="wel-ico" style="--wc: #ea580c"><svg width="18" height="20" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2C7 2 3 10 3 16.5 3 22 7 26 12 26s9-4 9-9.5C21 10 17 2 12 2z" fill="currentColor"/></svg></span><div><b>12 easter eggs cachés</b><span>Explore, clique, tape au clavier… Bloqué ? Clique sur le compteur d'easter eggs pour obtenir des indices.</span></div></li>
+    <li><span class="wel-ico" style="--wc: #ea580c"><svg width="18" height="20" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2C7 2 3 10 3 16.5 3 22 7 26 12 26s9-4 9-9.5C21 10 17 2 12 2z" fill="currentColor"/></svg></span><div><b>12 easter eggs cachés</b><span class="wel-eggs-txt">Explore, clique, tape au clavier… Bloqué ? Clique sur le compteur d'easter eggs pour obtenir des indices.</span></div></li>
   </ul>
   <button type="button" class="wel-go" id="wel-go">Valider</button>
 </div>
@@ -1953,7 +1969,7 @@ document.querySelectorAll('.xp-toggle').forEach(function (btn) {
     clearTimeout(pillTimer);
     pillTimer = setTimeout(function () {
       if (frise) frise.remove();
-      var steps = ['ARJO', 'In Motion', 'Comet', 'ADEO', 'KIABI'];
+      var steps = ['360COURTAGE', 'Arjo', 'In Motion', 'Comet', 'ADEO', 'KIABI'];
       frise = document.createElement('div'); frise.className = 'frise'; frise.setAttribute('role', 'status');
       frise.innerHTML = steps.map(function (t, i) {
         return '<span style="animation-delay:' + (i * .45) + 's"' + (i === steps.length - 1 ? ' class="last"' : '') + '>' + t + '</span>' +
@@ -2007,22 +2023,29 @@ document.querySelectorAll('.xp-toggle').forEach(function (btn) {
   var stat = Array.prototype.find.call(document.querySelectorAll('.stat'), function (el) { return el.textContent.trim() === '66h57'; });
   if (stat) {
     var n = 0, st, running = false;
-    stat.style.cursor = 'pointer';
+    stat.style.cursor = 'pointer'; stat.style.display = 'inline-block'; stat.style.transformOrigin = 'left center';
     stat.addEventListener('click', function () {
       n++; clearTimeout(st); st = setTimeout(function () { n = 0; }, 900);
       if (n < 3 || running) return;
       n = 0; running = true;
-      var t0 = performance.now(), up = 1100, down = 900;
+      // monte à 999h, reste affiché le temps de lire l'easter egg, puis redescend
+      var t0 = performance.now(), up = 1200, hold = 6500, down = 1000, peaked = false;
       (function tick(now) {
         var t = now - t0, v;
-        if (t < up) v = 66 + (9999 - 66) * Math.pow(t / up, 3);
-        else if (t < up + 600) v = 9999;
-        else if (t < up + 600 + down) v = 9999 - (9999 - 66) * (1 - Math.pow(1 - (t - up - 600) / down, 3));
+        if (t < up) v = 66 + (999 - 66) * Math.pow(t / up, 3);
+        else if (t < up + hold) {
+          v = 999;
+          if (!peaked) {
+            peaked = true;
+            stat.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'cubic-bezier(.34,1.5,.64,1)' });
+            egg('compteur', 'Optimiste', '999h gagnées… ok, j\'exagère un peu : c\'est bien 66h57.');
+          }
+        }
+        else if (t < up + hold + down) v = 999 - (999 - 66) * (1 - Math.pow(1 - (t - up - hold) / down, 3));
         else { stat.textContent = '66h57'; running = false; return; }
         stat.textContent = Math.round(v) + 'h';
         requestAnimationFrame(tick);
       })(t0);
-      egg('compteur', 'Optimiste', 'ok, j\'exagère un peu : c\'est bien 66h57.');
     });
   }
 
@@ -2039,6 +2062,7 @@ document.querySelectorAll('.xp-toggle').forEach(function (btn) {
   var rmTimer;
   function hideRm() { rm.classList.remove('show'); }
   rm.querySelector('button').addEventListener('click', hideRm);
+  window.showRoadmap = function () { rm.classList.add('show'); clearTimeout(rmTimer); rmTimer = setTimeout(hideRm, 7000); };
   var typed = '';
   document.addEventListener('keydown', function (e) {
     var tag = (e.target.tagName || '').toLowerCase();
@@ -2053,9 +2077,83 @@ document.querySelectorAll('.xp-toggle').forEach(function (btn) {
 })();
 </script>
 <script>
+/* ====== Easter eggs tactiles : téléphone et tablette sans clavier ====== */
+(function () {
+  if (!window.isTouch) return;
+  var egg = function (id, name, msg) { if (window.foundEgg) window.foundEgg(id, name, msg); };
+
+  // texte d'accueil adapté
+  var wel = document.querySelector('#welcome .wel-eggs-txt');
+  if (wel) wel.textContent = "Explore, touche, glisse, reste appuyé… Bloqué ? Touche le compteur d'easter eggs pour obtenir des indices.";
+
+  // « kiabi » → toucher 3 fois le logo KIABI dans Expériences
+  var logo = document.querySelector('.xp.now .xp-logo');
+  if (logo) {
+    var n = 0, t;
+    logo.addEventListener('click', function () {
+      n++; clearTimeout(t); t = setTimeout(function () { n = 0; }, 900);
+      logo.animate([{ transform: 'scale(1)' }, { transform: 'scale(.88)' }, { transform: 'scale(1)' }], { duration: 220 });
+      if (n < 3) return;
+      n = 0;
+      if (window.eggConfetti) window.eggConfetti(['#2563eb', '#60a5fa', '#1d4ed8', '#ffffff', '#93c5fd']);
+      egg('kiabi', 'Fan de la marque', 'une pluie de confettis aux couleurs de KIABI.');
+    });
+  }
+
+  // code Konami → glisser ← → ← → (balayages horizontaux, qui ne gênent pas le défilement)
+  var seq = [], x0, y0, ts, CODE = 'L,R,L,R';
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) return;
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; ts = Date.now();
+    if (x0 < 24 || x0 > window.innerWidth - 24) x0 = null;      // les bords de l'écran restent au geste « retour » du téléphone
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 == null) return;
+    var c = e.changedTouches[0], dx = c.clientX - x0, dy = c.clientY - y0, dt = Date.now() - ts; x0 = null;
+    if (dt > 700 || Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+    var last = seq.length ? seq[seq.length - 1] : null;
+    if (last && Date.now() - last.t > 2500) seq = [];
+    seq.push({ d: dx < 0 ? 'L' : 'R', t: Date.now() }); seq = seq.slice(-4);
+    if (seq.map(function (s) { return s.d; }).join() === CODE) {
+      seq = [];
+      if (window.planesTurbo) window.planesTurbo();
+      egg('konami', 'Rétro gamer', 'code Konami tactile activé, les avions passent en mode turbo.');
+    }
+  }, { passive: true });
+
+  // « roadmap » → rester appuyé sur le titre « Projets & prototypes »
+  var h2 = document.querySelector('#projets h2');
+  if (h2) {
+    h2.classList.add('lp-target');
+    var timer, sx, sy;
+    var cancel = function () { clearTimeout(timer); h2.classList.remove('lp-on'); };
+    h2.addEventListener('touchstart', function (e) {
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      h2.classList.add('lp-on');
+      timer = setTimeout(function () {
+        h2.classList.remove('lp-on');
+        if (navigator.vibrate) navigator.vibrate(30);
+        if (window.showRoadmap) window.showRoadmap();
+        egg('roadmap', 'Stratège', 'voici ma roadmap secrète.');
+      }, 700);
+    }, { passive: true });
+    h2.addEventListener('touchmove', function (e) { var c = e.touches[0]; if (Math.abs(c.clientX - sx) > 10 || Math.abs(c.clientY - sy) > 10) cancel(); }, { passive: true });
+    h2.addEventListener('touchend', cancel); h2.addEventListener('touchcancel', cancel);
+    h2.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  }
+})();
+</script>
+<script>
 /* ====== Indices des easter eggs (clic sur le compteur) ====== */
 (function () {
-  var HINTS = [["logo", "Mon logo n'aime pas qu'on l'ignore : insiste un peu."], ["dispo", "Dans le bloc code, une valeur mérite d'être vérifiée."], ["kiabi", "Écris au clavier le nom de l'enseigne où je travaille."], ["konami", "Un vieux code de jeu vidéo : ↑ ↑ ↓ ↓ …"], ["postit", "Une idée a été oubliée sur un projet. Regarde dans les coins."], ["placeur", "Pendant le décollage, quelqu'un aimerait qu'on le remarque."], ["frise", "« En poste » cache tout mon parcours."], ["night", "« En poste », mais deux fois plus vite."], ["gold", "Débloque une casquette, ouvre sa carte, puis reste appuyé sur la casquette."], ["bug", "Une compétence a une faute de frappe. Un bon PM la corrige."], ["compteur", "Un chiffre clé ne demande qu'à s'emballer."], ["roadmap", "Tape le mot qui résume la vision d'un PM."]];
+  var HINTS = [["logo", "Mon logo n'aime pas qu'on l'ignore : insiste un peu."], ["dispo", "Dans le bloc code, une valeur mérite d'être vérifiée."], ["kiabi", "Écris au clavier le nom de l'enseigne où je travaille."], ["konami", 'Le code de triche le plus célèbre du jeu vidéo (le code Konami). Tape au clavier, à la suite : <span class="keys"><kbd>↑</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd><kbd>←</kbd><kbd>→</kbd><kbd>B</kbd><kbd>A</kbd></span>'], ["postit", "Une idée a été oubliée sur un projet. Regarde dans les coins."], ["placeur", "Pendant le décollage, quelqu'un aimerait qu'on le remarque."], ["frise", "« En poste » cache tout mon parcours."], ["night", "« En poste », mais deux fois plus vite."], ["gold", "Débloque une casquette, ouvre sa carte, puis reste appuyé sur la casquette."], ["bug", "Une compétence a une faute de frappe. Un bon PM la corrige."], ["compteur", "Un chiffre clé ne demande qu'à s'emballer."], ["roadmap", "Tape le mot qui résume la vision d'un PM."]];
+  // Sur téléphone (pas de clavier), les 3 easter eggs « à taper » ont un geste tactile à la place
+  if (window.isTouch) HINTS = HINTS.map(function (h) {
+    if (h[0] === 'kiabi') return [h[0], "Touche 3 fois de suite le logo de l'enseigne où je travaille."];
+    if (h[0] === 'konami') return [h[0], 'Le célèbre code Konami, version tactile. Glisse ton doigt au milieu de l\'écran, à la suite (gauche, droite, gauche, droite) : <span class="keys"><kbd>←</kbd><kbd>→</kbd><kbd>←</kbd><kbd>→</kbd></span>'];
+    if (h[0] === 'roadmap') return [h[0], "Reste appuyé sur le titre de la section où je montre ce que je construis."];
+    return h;
+  });
   var box = document.getElementById('hints'), veil = document.getElementById('hints-veil'), list = document.getElementById('hints-list');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function render() {
@@ -2243,11 +2341,11 @@ document.querySelectorAll('.xp-toggle').forEach(function (btn) {
       { offset: .28, transform: tr(c.x, c.y, ang(0), 1.1), opacity: 1 }
     ];
     for (var j = 1; j <= steps; j++) frames.push({ offset: .28 + .72 * j / steps, transform: tr(pts[j].x, pts[j].y, ang(j), pts[j].s), opacity: 1 });
-    plane.style.zIndex = 66; plane.hidden = false;
+    plane.style.zIndex = 66; plane.classList.add('yellow'); plane.hidden = false;
     var fly = plane.animate(frames, { duration: 1700, delay: 240, easing: 'linear', fill: 'both' });
     fold.onfinish = function () { fold.cancel(); kids().forEach(clear); form.hidden = true; veil.hidden = true; form.classList.remove('anim'); };
     fly.onfinish = function () {
-      plane.hidden = true; fly.cancel(); plane.style.zIndex = '';
+      plane.hidden = true; fly.cancel(); plane.style.zIndex = ''; plane.classList.remove('yellow');
       hideForm();
       postit.animate([{ opacity: 0, transform: 'rotate(8deg) scale(.6)' }, { opacity: 1, transform: 'rotate(8deg) scale(1)' }], { duration: 380, easing: 'cubic-bezier(.34,1.4,.64,1)' });
       done();
