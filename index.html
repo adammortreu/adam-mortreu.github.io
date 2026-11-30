@@ -546,6 +546,144 @@
   .quest .reset { font-size: 12px; }
   .quest .quest-hint { margin: 0; padding: 9px 12px; border-radius: 12px; background: rgba(37,99,235,.06); color: #334155; font-size: 13.5px; }
 
+  /* ====== Expériences : logo + « En savoir plus » ====== */
+  .xp-head { display: flex; align-items: center; gap: 14px; }
+  .xp-head-txt { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .xp-logo { position: relative; flex: 0 0 auto; width: 52px; height: 52px; border-radius: 14px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
+    background: #fff; box-shadow: 0 0 0 1px var(--line), 0 4px 12px -6px rgba(15,23,42,.25); }
+  .xp-logo b { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.03em; color: #fff; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--lc), color-mix(in srgb, var(--lc) 60%, #0f172a)); }
+  .xp-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 8px; box-sizing: border-box; background: #fff; }
+  .xp-more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .5s cubic-bezier(.2,.8,.2,1), opacity .35s ease; }
+  .xp-more > div { overflow: hidden; min-height: 0; }
+  .xp.open .xp-more { grid-template-rows: 1fr; opacity: 1; }
+  .xp-more-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line); }
+  .xp-more-in { grid-template-rows: auto auto 1fr; align-items: start; }
+  .xp-block { grid-column: 1; }
+  .xp-block:nth-child(2) { grid-column: 2; grid-row: 1 / span 3; }
+  .xp-block h4 { margin: 0 0 6px; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .xp-block p { margin: 0; font-size: 14.5px; color: var(--muted); }
+  .xp-detail, .xp-results { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .xp-detail li, .xp-results li { position: relative; padding-left: 18px; font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+  .xp-detail li b { color: var(--ink); font-weight: 600; }
+  .xp-detail li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); opacity: .7; }
+  .xp-results li::before { content: ''; position: absolute; left: 0; top: .3em; width: 12px; height: 12px; border-radius: 50%; background: #16a34a; -webkit-mask: radial-gradient(circle, #000 55%, transparent 57%); }
+  .xp-results li { color: #166534; font-weight: 500; }
+  .xp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .xp-chips span { padding: 4px 10px; border-radius: 999px; font-family: var(--mono); font-size: 12px; background: #eff6ff; color: #1e40af; border: 1px solid #dbeafe; }
+  .xp-toggle { position: relative; overflow: hidden; align-self: flex-start; margin-top: 16px; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px 0 20px; border: 0; border-radius: 999px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
+    box-shadow: 0 8px 20px -8px rgba(37,99,235,.7); transition: transform .2s, box-shadow .2s, filter .2s; animation: xpGlow 2.6s ease-in-out infinite; }
+  .xp-toggle::after { content: ''; position: absolute; top: 0; left: -70%; width: 45%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-20deg); animation: sheen 3.8s ease-in-out infinite; }
+  @keyframes xpGlow { 0%, 100% { box-shadow: 0 8px 20px -8px rgba(37,99,235,.7), 0 0 0 0 rgba(79,70,229,0); } 50% { box-shadow: 0 8px 24px -6px rgba(79,70,229,.75), 0 0 0 5px rgba(79,70,229,.12); } }
+  .xp-toggle:hover { transform: translateY(-2px); filter: brightness(1.07); }
+  .xp-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .xp-toggle svg { width: 22px; height: 22px; padding: 4px; box-sizing: border-box; border-radius: 50%; background: rgba(255,255,255,.2); transition: transform .35s cubic-bezier(.2,.8,.2,1); animation: xpNudge 1.6s ease-in-out infinite; }
+  @keyframes xpNudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 3px; } }
+  .xp.open .xp-toggle { background: #fff; color: var(--accent); box-shadow: inset 0 0 0 1.5px #c7d2fe; animation: none; }
+  .xp.open .xp-toggle::after { display: none; }
+  .xp.open .xp-toggle svg { transform: rotate(180deg); background: #eff6ff; animation: none; }
+  .xp-body { display: flex; flex-direction: column; }
+  @media (max-width: 640px) {
+    .xp-logo { width: 42px; height: 42px; border-radius: 12px; }
+    .xp-logo b { font-size: 15px; }
+    .xp-more-in { grid-template-columns: 1fr; }
+    .xp-more-in { grid-template-rows: none; }
+    .xp-block, .xp-block:nth-child(2) { grid-column: 1; grid-row: auto; }
+    .xp-detail li, .xp-results li, .xp-block p { font-size: 14px; }
+    .xp-toggle { width: 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .xp-more, .xp-toggle svg { transition: none; } }
+
+  /* ====== Popup de bienvenue ====== */
+  .wel-veil { position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,.45); opacity: 0; transition: opacity .4s; }
+  .wel-veil.show { opacity: 1; }
+  .wel-veil[hidden], .welcome[hidden] { display: none; }
+  .welcome { position: fixed; z-index: 61; inset: 0; margin: auto; height: fit-content; width: min(480px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow: auto; box-sizing: border-box;
+    padding: 26px 24px 22px; border-radius: 24px; background: #fff; box-shadow: 0 30px 80px rgba(15,23,42,.3); will-change: transform, opacity; }
+  .welcome::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; border-radius: 24px 24px 0 0; background: linear-gradient(90deg, #2563eb, #7c3aed, #0d9488, #ea580c); }
+  .wel-kicker { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  .welcome h2 { font-size: 26px; line-height: 1.15; margin: 6px 0 8px; }
+  .wel-lead { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+  .wel-list { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .wel-list li { display: flex; gap: 12px; align-items: flex-start; }
+  .wel-list b { display: block; font-size: 14.5px; }
+  .wel-list span:not(.wel-ico) { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+  .wel-ico { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; color: var(--wc);
+    background: color-mix(in srgb, var(--wc) 12%, #fff); }
+  .wel-go { width: 100%; min-height: 52px; border: 0; border-radius: 14px; cursor: pointer; font: inherit; font-weight: 600; font-size: 16px; color: #fff;
+    background: linear-gradient(135deg, #2563eb, #4f46e5); box-shadow: 0 10px 24px -10px rgba(37,99,235,.8); transition: transform .15s, filter .2s; }
+  .wel-go:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .wel-go:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .quest.hello { animation: questHello 1.2s ease-out; }
+  @keyframes questHello { 0% { box-shadow: 0 0 0 0 rgba(37,99,235,.55); } 70% { box-shadow: 0 0 0 14px rgba(37,99,235,0); } 100% { box-shadow: 0 12px 32px -14px rgba(37,99,235,.40); } }
+  @media (max-width: 400px) { .welcome { padding: 22px 18px 18px; } .welcome h2 { font-size: 22px; } .wel-list span:not(.wel-ico) { font-size: 13px; } }
+
+  /* ====== Easter eggs ====== */
+  .q-eggs { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; font-family: var(--mono); font-size: 12px; color: #9a3412; background: #fff7ed; border: 1px solid #fed7aa; }
+  .q-eggs svg { color: #fb923c; }
+  .q-eggs.pop { animation: eggPop .6s cubic-bezier(.2,.9,.3,1.4); }
+  @keyframes eggPop { 40% { transform: scale(1.2); } }
+  .dispo { cursor: pointer; border-bottom: 1px dashed rgba(251,191,36,.5); }
+  .mark.spin { animation: markSpin .9s cubic-bezier(.2,.9,.3,1.2); }
+  @keyframes markSpin { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(200deg) scale(1.3); } 100% { transform: rotate(360deg) scale(1); } }
+  .egg-confetti { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+  .egg-confetti i { position: absolute; top: -20px; width: 9px; height: 12px; border-radius: 2px; animation: fall linear forwards; }
+  @media (max-width: 640px) { .q-eggs { order: 3; } }
+
+  /* ====== Easter eggs (suite) ====== */
+  .postit { position: absolute; z-index: 3; top: -12px; right: 22px; width: 40px; height: 34px; padding: 0; border: 0; cursor: pointer; transform: rotate(8deg); transform-origin: top right;
+    background: linear-gradient(160deg, #fef08a, #fde047); box-shadow: 0 4px 10px -4px rgba(0,0,0,.35); border-radius: 2px 2px 10px 2px; transition: width .4s cubic-bezier(.2,.9,.3,1.2), height .4s cubic-bezier(.2,.9,.3,1.2), transform .4s; }
+  .postit::after { content: ''; position: absolute; right: 0; bottom: 0; width: 10px; height: 10px; background: linear-gradient(135deg, #facc15 50%, #fff 50%); border-radius: 0 0 8px 0; opacity: .8; }
+  .postit:hover { transform: rotate(3deg) translateY(-2px); }
+  .postit-note { display: block; padding: 10px 12px; font-family: var(--mono); font-size: 12px; line-height: 1.4; color: #713f12; text-align: left; opacity: 0; transition: opacity .25s; white-space: nowrap; }
+  .postit.open { width: 190px; height: 64px; transform: rotate(-3deg); }
+  .postit.open .postit-note { opacity: 1; transition-delay: .2s; }
+  .marshal { pointer-events: auto !important; cursor: pointer; }
+  .marshal.dance svg { animation: dance .9s ease-in-out 2; }
+  @keyframes dance { 25% { transform: translateY(-6px) rotate(-12deg); } 50% { transform: translateY(0) rotate(0); } 75% { transform: translateY(-6px) rotate(12deg); } }
+  .pill { cursor: pointer; user-select: none; }
+  .frise { position: absolute; z-index: 6; margin-top: 10px; display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 14px; background: #0f172a; color: #e2e8f0; font-family: var(--mono); font-size: 12px;
+    box-shadow: 0 12px 30px -10px rgba(15,23,42,.6); flex-wrap: wrap; max-width: min(560px, calc(100vw - 40px)); }
+  .frise span { opacity: 0; transform: translateY(6px); animation: friseIn .35s ease-out forwards; white-space: nowrap; }
+  .frise span.arrow { color: #60a5fa; }
+  .frise span.last { color: #4ade80; font-weight: 600; }
+  @keyframes friseIn { to { opacity: 1; transform: none; } }
+  .badge.gold { background: linear-gradient(135deg, #fef3c7, #fde68a 50%, #fbbf24) !important; border: 1.5px solid #f59e0b !important; color: #78350f !important; box-shadow: 0 0 14px rgba(251,191,36,.6) !important; }
+  .badge.pressing { transition: transform 2s linear; transform: scale(1.08); }
+  .bugword { cursor: pointer; text-decoration: underline wavy #ef4444; text-underline-offset: 3px; }
+  .roadmap { position: fixed; z-index: 55; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); width: min(440px, calc(100vw - 28px)); transform: translate(-50%, 130%); transition: transform .5s cubic-bezier(.2,.9,.3,1.1);
+    background: #0f172a; color: #e2e8f0; border-radius: 18px; padding: 16px 18px; box-shadow: 0 20px 50px rgba(15,23,42,.5); }
+  .roadmap.show { transform: translate(-50%, 0); }
+  .roadmap h4 { margin: 0 0 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #93c5fd; }
+  .roadmap ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .roadmap li { display: flex; gap: 10px; font-size: 14px; }
+  .roadmap li b { flex: 0 0 64px; font-family: var(--mono); font-size: 12px; color: #fbbf24; font-weight: 500; padding-top: 2px; }
+  .roadmap button { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; border-radius: 10px; background: rgba(255,255,255,.1); color: #fff; font-size: 20px; cursor: pointer; }
+  html.night { filter: invert(.92) hue-rotate(180deg); background: #fff; transition: filter .4s; }
+  html.night img, html.night .term, html.night .id-photo { filter: invert(1) hue-rotate(180deg); }
+
+  /* ====== Indices des easter eggs ====== */
+  button.q-eggs { cursor: pointer; font: inherit; font-family: var(--mono); font-size: 12px; transition: transform .15s, box-shadow .2s; }
+  button.q-eggs:hover { transform: translateY(-1px); box-shadow: 0 4px 12px -4px rgba(234,88,12,.4); }
+  .q-eggs-hint { font-style: normal; padding: 1px 7px; border-radius: 999px; background: #fdba74; color: #7c2d12; font-size: 10.5px; }
+  .hints-veil { position: fixed; inset: 0; z-index: 56; background: rgba(15,23,42,.35); opacity: 0; transition: opacity .3s; }
+  .hints-veil.show { opacity: 1; }
+  .hints-veil[hidden], .hints[hidden] { display: none; }
+  .hints { position: fixed; z-index: 57; inset: 0; margin: auto; height: fit-content; width: min(460px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow: auto; box-sizing: border-box;
+    padding: 22px 20px 18px; border-radius: 22px; background: #fff; box-shadow: 0 30px 80px rgba(15,23,42,.3); }
+  .hints::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; border-radius: 22px 22px 0 0; background: linear-gradient(90deg, #fb923c, #fbbf24); }
+  .hints h3 { margin: 0 0 4px; font-family: var(--display); font-size: 22px; }
+  .hints .h-sub { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+  .hints ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .hints li { display: flex; gap: 10px; align-items: flex-start; padding: 9px 11px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--line); font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+  .hints li i { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-family: var(--mono); font-size: 11px; background: #ffedd5; color: #9a3412; }
+  .hints li.ok { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+  .hints li.ok i { background: #16a34a; color: #fff; }
+  .hints li.ok b { color: #14532d; }
+  .hints .h-close { margin-top: 14px; width: 100%; min-height: 46px; border: 0; border-radius: 12px; background: #0f172a; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .hints .h-x { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 10px; background: #f1f5f9; font-size: 20px; cursor: pointer; }
+
   /* ====== Tablette ====== */
   @media (max-width: 900px) {
     .hero { padding: 48px 24px; gap: 40px; }
@@ -691,6 +829,7 @@
         <button type="button" class="badge" data-badge="stack" data-card="stack" data-section="stack" title="Voir la carte"><b>Builder</b><em>· verrouillé</em></button>
         <button type="button" class="badge" data-badge="formation" data-card="formation" data-section="formation" title="Voir la carte"><b>Stratège</b><em>· verrouillé</em></button>
       </div>
+      <button type="button" class="q-eggs" id="q-eggs" aria-haspopup="dialog" title="Voir les indices"><svg width="14" height="16" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2C7 2 3 10 3 16.5 3 22 7 26 12 26s9-4 9-9.5C21 10 17 2 12 2z" fill="currentColor"/></svg><span>Easter eggs <b id="eggs-n">0</b>/14</span><i class="q-eggs-hint">indices</i></button>
       <button class="reset" id="reset" type="button" aria-label="Recommencer" title="Recommencer">Recommencer</button>
       <p class="quest-hint" id="quest-hint"><span class="hint-dot"></span><span>Comment jouer : dans chaque section, clique sur le bouton <b>« Valider »</b> pour gagner 25 XP. Clique sur un badge pour découvrir sa carte.</span></p>
     </div>
@@ -730,7 +869,7 @@
     <span class="s">"Ressources Humaines"</span>,
     <span class="s">"Marketing &amp; Com. Digitale"</span>
   ],
-  dispo: <span class="b">true</span>
+  dispo: <span class="b dispo" id="dispo">true</span>
 };<span class="caret"></span></pre>
     </div>
     </div>
@@ -752,11 +891,11 @@
     <h2>Expériences</h2>
     <button class="quest-btn" data-quest="parcours" data-n="1" data-title="Tu as parcouru mes expériences ?" data-badge-name="Chercheur" type="button"></button>
     <div class="xp-list">
-      <div class="xp now reveal"><div class="xp-date">2026 → 2028</div><div class="xp-body"><div class="xp-title">Product Manager, application mobile · KIABI <span class="now-tag">en cours</span></div><p>Alternance de 2 ans dans l'équipe produit de l'app mobile, sur un rôle 360 entre produit, UX/UI, tech et marketing.</p><ul class="xp-missions"><li>Faire évoluer l'application mobile avec les designers, les développeurs et le marketing</li><li>Prototyper moi-même les idées pour les tester et les faire valider rapidement</li><li>Créer des outils internes pour les PM : veille tech et benchmark de marques par pays (« Kaisse à outils »), cadrage façon double diamant</li><li>Animer une veille hebdomadaire tech, IA et concurrence pour les équipes</li></ul></div></div>
-      <div class="xp reveal"><div class="xp-date">→ sept. 2026</div><div class="xp-body"><div class="xp-title">Chef de projet RH Transformation &amp; Digitalisation · ADEO Services</div><p>Alternance au sein des RH : digitaliser et automatiser les processus pour faire gagner du temps aux équipes.</p><ul class="xp-missions"><li>Automatisation de bout en bout en Google Apps Script : avenants CDI, congés maternité et paternité, mobilité douce, mécénat, changements d'horaire</li><li>66 h 57 gagnées sur la contractualisation, avec les étapes de validation humaine conservées</li><li>Refonte de l'onboarding et réflexion SIRH</li><li>Organisation du Drive RH : nommage, classement, archivage et gestion des accès conforme RGPD</li><li>Documentation et FAQ pour les équipes RH, puis passation des automatisations avant mon départ</li></ul></div></div>
-      <div class="xp reveal"><div class="xp-date">[ANNÉES]</div><div class="xp-body"><div class="xp-title">Chargé de recrutement tech · Comet</div><p>Recrutement de profils tech, du sourcing à la proposition.</p><ul class="xp-missions"><li>Sourcing et approche de candidats tech</li><li>Qualification des profils et entretiens de préselection</li><li>Suivi des process avec les managers et les candidats</li></ul></div></div>
-      <div class="xp reveal"><div class="xp-date">[ANNÉES]</div><div class="xp-body"><div class="xp-title">Chargé d'admissions · In Motion Education</div><p>Accompagnement des futurs étudiants, du premier contact à l'inscription.</p><ul class="xp-missions"><li>Entretiens d'admission et conseil sur les formations</li><li>Suivi des dossiers de candidature et relances</li><li>Participation aux événements de recrutement (salons, journées portes ouvertes)</li></ul></div></div>
-      <div class="xp reveal"><div class="xp-date">[ANNÉES]</div><div class="xp-body"><div class="xp-title">Chargé de marketing &amp; communication · ARJO</div><p>Communication interne et externe, print et digital.</p><ul class="xp-missions"><li>Création de contenus et de supports de communication</li><li>Animation des canaux digitaux</li><li>Appui aux actions marketing et aux événements</li></ul></div></div>
+      <div class="xp now reveal"><div class="xp-head"><span class="xp-logo" style="--lc: #2563eb" aria-hidden="true"><b>K</b><img src="logos/kiabi.svg" alt="" loading="lazy" onerror="this.remove()"></span><div class="xp-head-txt"><div class="xp-date">2026 → 2028</div><div class="xp-title">Product Manager, application mobile · KIABI <span class="now-tag">en cours</span></div></div></div><div class="xp-body"><p>Alternance de 2 ans dans l'équipe produit de l'app mobile, sur un rôle 360 entre produit, UX/UI, tech et marketing.</p><ul class="xp-missions"><li>Faire évoluer l'application mobile avec les designers, les développeurs et le marketing</li><li>Prototyper moi-même les idées pour les tester et les faire valider rapidement</li><li>Créer des outils internes pour les PM et les métiers qui gravitent autour</li></ul><div class="xp-more" id="xp-more-1"><div><div class="xp-more-in"><div class="xp-block"><h4>Contexte</h4><p>Équipe produit de l'application mobile KIABI, enseigne de mode familiale. Je travaille au quotidien avec les designers UX/UI, les développeurs et le marketing, en parallèle de mon master Innovation &amp; Design Thinking.</p></div><div class="xp-block"><h4>Missions en détail</h4><ul class="xp-detail"><li><b>Contenus clients vidéo (UGC)</b> : intégrer dans l'app les vidéos publiées avec #Kiabi, dans les fiches produit puis en stories, avec un format « Outfit du lundi » où l'on peut ajouter un produit ou toute la tenue au panier</li><li><b>Veille hebdomadaire</b> : « La veille Hebdo » pour les équipes, organisée par équipe avec un top 3, des pépites, l'actualité IA et les concurrents</li><li><b>Kaisse à outils</b> : KVEILLE, une veille tech à la demande avec des infos vérifiées, et KBench, un benchmark de marques par pays</li><li><b>Outil « Double diamant »</b> : mener une étude produit en 48 h, des hypothèses aux prototypes, tests utilisateurs, user stories et restitution</li><li><b>Prototypage</b> : maquettes et prototypes cliquables pour tester une idée avant de mobiliser les développeurs</li></ul></div><div class="xp-block"><h4>Résultats</h4><ul class="xp-results"><li>Outils internes partagés avec les équipes produit</li><li>Une veille commune chaque semaine pour toutes les équipes</li></ul></div><div class="xp-block"><h4>Outils &amp; compétences</h4><div class="xp-chips"><span>Discovery</span><span>Prototypage</span><span>Tests utilisateurs</span><span>User stories</span><span>Benchmark</span><span>IA générative</span></div></div></div></div></div><button type="button" class="xp-toggle" aria-expanded="false" aria-controls="xp-more-1"><span class="xp-toggle-txt">En savoir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+      <div class="xp  reveal"><div class="xp-head"><span class="xp-logo" style="--lc: #0f766e" aria-hidden="true"><b>A</b><img src="logos/adeo.svg" alt="" loading="lazy" onerror="this.remove()"></span><div class="xp-head-txt"><div class="xp-date">→ sept. 2026</div><div class="xp-title">Chef de projet RH Transformation &amp; Digitalisation · ADEO Services</div></div></div><div class="xp-body"><p>Alternance au sein des RH : digitaliser et automatiser les processus pour faire gagner du temps aux équipes.</p><ul class="xp-missions"><li>Automatisation de bout en bout de 5 processus RH en Google Apps Script</li><li>66 h 57 gagnées sur la contractualisation, avec les étapes de validation humaine conservées</li><li>Organisation du Drive RH et documentation pour les équipes</li></ul><div class="xp-more" id="xp-more-2"><div><div class="xp-more-in"><div class="xp-block"><h4>Contexte</h4><p>Service RH d'ADEO Services à Ronchin, en alternance pendant mon M2 Ressources Humaines. Objectif : réduire les tâches répétitives et fiabiliser les processus administratifs.</p></div><div class="xp-block"><h4>Missions en détail</h4><ul class="xp-detail"><li><b>Automatisations RH</b> : avenants CDI, congés maternité et paternité, mobilité douce, mécénat, changements d'horaire</li><li><b>Sécurité des flux</b> : les étapes de validation humaine sont conservées sur tous les flux contractuels sensibles</li><li><b>Drive RH</b> : arborescence, conventions de nommage, archivage et gestion des accès conforme RGPD</li><li><b>Onboarding</b> : refonte du parcours d'intégration et réflexion SIRH</li><li><b>Adoption</b> : FAQ et guides pour les équipes RH, puis passation des automatisations avant mon départ</li><li><b>Mémoire de M2</b> : automatisation RH et performance organisationnelle, avec ADEO comme terrain d'étude</li></ul></div><div class="xp-block"><h4>Résultats</h4><ul class="xp-results"><li>66 h 57 gagnées sur la contractualisation</li><li>5 processus RH automatisés et documentés</li></ul></div><div class="xp-block"><h4>Outils &amp; compétences</h4><div class="xp-chips"><span>Google Apps Script</span><span>Google Workspace</span><span>RGPD</span><span>SIRH</span><span>Conduite du changement</span></div></div></div></div></div><button type="button" class="xp-toggle" aria-expanded="false" aria-controls="xp-more-2"><span class="xp-toggle-txt">En savoir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+      <div class="xp  reveal"><div class="xp-head"><span class="xp-logo" style="--lc: #7c3aed" aria-hidden="true"><b>C</b><img src="logos/comet.svg" alt="" loading="lazy" onerror="this.remove()"></span><div class="xp-head-txt"><div class="xp-date">[ANNÉES]</div><div class="xp-title">Chargé de recrutement tech · Comet</div></div></div><div class="xp-body"><p>Recrutement de profils tech, du sourcing à la proposition.</p><ul class="xp-missions"><li>Sourcing et approche de candidats tech</li><li>Qualification des profils et entretiens de présélection</li><li>Suivi des process avec les managers et les candidats</li></ul><div class="xp-more" id="xp-more-3"><div><div class="xp-more-in"><div class="xp-block"><h4>Contexte</h4><p>[À compléter : équipe, type de profils recrutés, volume]</p></div><div class="xp-block"><h4>Missions en détail</h4><ul class="xp-detail"><li>[À compléter : mission 1]</li><li>[À compléter : mission 2]</li><li>[À compléter : mission 3]</li></ul></div><div class="xp-block"><h4>Résultats</h4><ul class="xp-results"><li>[À compléter : un résultat chiffré]</li></ul></div><div class="xp-block"><h4>Outils &amp; compétences</h4><div class="xp-chips"><span>Sourcing</span><span>Entretiens</span><span>ATS</span><span>Marque employeur</span></div></div></div></div></div><button type="button" class="xp-toggle" aria-expanded="false" aria-controls="xp-more-3"><span class="xp-toggle-txt">En savoir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+      <div class="xp  reveal"><div class="xp-head"><span class="xp-logo" style="--lc: #ea580c" aria-hidden="true"><b>IM</b><img src="logos/inmotion.svg" alt="" loading="lazy" onerror="this.remove()"></span><div class="xp-head-txt"><div class="xp-date">[ANNÉES]</div><div class="xp-title">Chargé d'admissions · In Motion Education</div></div></div><div class="xp-body"><p>Accompagnement des futurs étudiants, du premier contact à l'inscription.</p><ul class="xp-missions"><li>Entretiens d'admission et conseil sur les formations</li><li>Suivi des dossiers de candidature et relances</li><li>Participation aux événements de recrutement (salons, journées portes ouvertes)</li></ul><div class="xp-more" id="xp-more-4"><div><div class="xp-more-in"><div class="xp-block"><h4>Contexte</h4><p>[À compléter : école, formations concernées]</p></div><div class="xp-block"><h4>Missions en détail</h4><ul class="xp-detail"><li>[À compléter : mission 1]</li><li>[À compléter : mission 2]</li><li>[À compléter : mission 3]</li></ul></div><div class="xp-block"><h4>Résultats</h4><ul class="xp-results"><li>[À compléter : un résultat chiffré]</li></ul></div><div class="xp-block"><h4>Outils &amp; compétences</h4><div class="xp-chips"><span>Conseil</span><span>Suivi de candidatures</span><span>CRM</span><span>Événementiel</span></div></div></div></div></div><button type="button" class="xp-toggle" aria-expanded="false" aria-controls="xp-more-4"><span class="xp-toggle-txt">En savoir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+      <div class="xp  reveal"><div class="xp-head"><span class="xp-logo" style="--lc: #db2777" aria-hidden="true"><b>AR</b><img src="logos/arjo.svg" alt="" loading="lazy" onerror="this.remove()"></span><div class="xp-head-txt"><div class="xp-date">[ANNÉES]</div><div class="xp-title">Chargé de marketing &amp; communication · ARJO</div></div></div><div class="xp-body"><p>Communication interne et externe, print et digital.</p><ul class="xp-missions"><li>Création de contenus et de supports de communication</li><li>Animation des canaux digitaux</li><li>Appui aux actions marketing et aux événements</li></ul><div class="xp-more" id="xp-more-5"><div><div class="xp-more-in"><div class="xp-block"><h4>Contexte</h4><p>[À compléter : entreprise, équipe, cibles]</p></div><div class="xp-block"><h4>Missions en détail</h4><ul class="xp-detail"><li>[À compléter : mission 1]</li><li>[À compléter : mission 2]</li><li>[À compléter : mission 3]</li></ul></div><div class="xp-block"><h4>Résultats</h4><ul class="xp-results"><li>[À compléter : un résultat chiffré]</li></ul></div><div class="xp-block"><h4>Outils &amp; compétences</h4><div class="xp-chips"><span>Création de contenus</span><span>Réseaux sociaux</span><span>Print</span><span>Événementiel</span></div></div></div></div></div><button type="button" class="xp-toggle" aria-expanded="false" aria-controls="xp-more-5"><span class="xp-toggle-txt">En savoir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
     </div>
   </section>
 
@@ -766,7 +905,7 @@
     <h2>Projets &amp; prototypes</h2>
     <button class="quest-btn" data-quest="projets" data-n="2" data-title="Tu as exploré mes projets ?" data-badge-name="Analyste" type="button"></button>
     <div class="projects">
-      <article class="project reveal"><div class="project-top"><div class="tagline">KIABI · outil PM</div><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12l5-6 5 6-5 6z"/><path d="M12 12l5-6 5 6-5 6z"/></svg></span></div><h3>Double diamant</h3><p>Outil de cadrage et de décision rapide pour les PM, inspiré de la méthode du double diamant.</p><div class="tags"><span>design thinking</span><span>prototype</span></div></article>
+      <article class="project reveal"><button type="button" class="postit" id="postit" aria-label="Post-it caché"><span class="postit-note">Idée en backlog :<br>un café avec toi ?</span></button><div class="project-top"><div class="tagline">KIABI · outil PM</div><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12l5-6 5 6-5 6z"/><path d="M12 12l5-6 5 6-5 6z"/></svg></span></div><h3>Double diamant</h3><p>Outil de cadrage et de décision rapide pour les PM, inspiré de la méthode du double diamant.</p><div class="tags"><span>design thinking</span><span>prototype</span></div></article>
       <article class="project reveal"><div class="project-top"><div class="tagline">KIABI · IA</div><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg></span></div><h3>Agent veille &amp; opportunités</h3><p>Veille, avis stores, benchmark concurrents et radar d'opportunités pour les équipes produit.</p><div class="tags"><span>agent IA</span><span>benchmark</span></div></article>
       <article class="project reveal"><div class="project-top"><div class="tagline">KIABI · newsletter</div><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span></div><h3>La veille Hebdo</h3><p>Newsletter hebdomadaire de veille tech, IA et concurrence pour les équipes KIABI.</p><div class="tags"><span>veille</span><span>contenu</span></div></article>
       <article class="project reveal"><div class="project-top"><div class="tagline">ADEO · automatisation</div><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 10v4a3 3 0 003 3H14"/></svg></span></div><h3>Automatisation contractuelle</h3><p>Workflows Google Apps Script pour 3 types de contrats, avec validation humaine conservée et conformité RGPD.</p><div class="tags"><span>Apps Script</span><span>RGPD</span></div></article>
@@ -831,6 +970,27 @@
   </div>
 </footer>
 
+<div class="hints-veil" id="hints-veil" hidden></div>
+<div class="hints" id="hints" hidden role="dialog" aria-modal="true" aria-labelledby="hints-title">
+  <button type="button" class="h-x" aria-label="Fermer">×</button>
+  <h3 id="hints-title">Indices</h3>
+  <p class="h-sub" id="hints-sub">0 sur 14 trouvés. Chaque indice se transforme en badge quand tu le trouves.</p>
+  <ol id="hints-list"></ol>
+  <button type="button" class="h-close">Continuer à chercher</button>
+</div>
+<div class="wel-veil" id="wel-veil" hidden></div>
+<div class="welcome" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="wel-title">
+  <div class="wel-kicker">Avant de commencer</div>
+  <h2 id="wel-title">Sois curieux !</h2>
+  <p class="wel-lead">Teste, cherche, analyse, navigue… et vis une vraie expérience sur ce site. Voici ce qui t'attend :</p>
+  <ul class="wel-list">
+    <li><span class="wel-ico" style="--wc: #2563eb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4"/><path d="M12 13v4M9 20h6"/></svg></span><div><b>4 quêtes à valider</b><span>Dans chaque section, clique sur « Valider » pour débloquer une casquette de PM : Chercheur, Analyste, Builder, Stratège.</span></div></li>
+    <li><span class="wel-ico" style="--wc: #7c3aed"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M14 10h4M14 14h3M6 16c.8-1.6 2-2.3 3-2.3s2.2.7 3 2.3"/></svg></span><div><b>Des cartes à collectionner</b><span>Clique sur une casquette dans la barre de quête pour découvrir sa carte d'accès.</span></div></li>
+    <li><span class="wel-ico" style="--wc: #0d9488"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11.5L22 3l-6.5 18-3.8-7.2z"/><path d="M22 3L11.7 13.8"/></svg></span><div><b>Des avions en papier</b><span>Attrape-les et lance-les. Avec le bouton du menu, fais-les atterrir sur la piste, et bien plus… Regarde les boutons !</span></div></li>
+    <li><span class="wel-ico" style="--wc: #ea580c"><svg width="18" height="20" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2C7 2 3 10 3 16.5 3 22 7 26 12 26s9-4 9-9.5C21 10 17 2 12 2z" fill="currentColor"/></svg></span><div><b>14 easter eggs cachés</b><span>Explore, clique, tape au clavier… Bloqué ? Clique sur le compteur d'easter eggs pour obtenir des indices.</span></div></li>
+  </ul>
+  <button type="button" class="wel-go" id="wel-go">Valider</button>
+</div>
 <div class="id-veil" id="id-veil" hidden></div>
 <div class="idcard" id="idcard" hidden role="dialog" aria-modal="true" aria-labelledby="id-name">
   <div class="id-head">
@@ -977,6 +1137,7 @@
     // un seul placeur, juste devant la tête de file
     var m = { el: document.createElement('div'), x: x0 + 30 };
     m.el.className = 'marshal'; m.el.innerHTML = MARSH;
+    m.el.addEventListener('click', function () { m.el.classList.remove('dance'); void m.el.offsetWidth; m.el.classList.add('dance'); if (window.foundEgg) window.foundEgg('placeur', 'Danseur de piste', 'même le placeur a le rythme produit.'); });
     layer.appendChild(m.el); crew.push(m);
     requestAnimationFrame(function () { m.el.classList.add('in'); runway.el.classList.add('in'); });
 
@@ -1160,6 +1321,7 @@
     requestAnimationFrame(step);
   }
   window.addEventListener('resize', function () { W = window.innerWidth; H = window.innerHeight; balls.forEach(newTarget); });
+  window.planesTurbo = function () { balls.forEach(function (b) { if (b.drag) return; b.grounded = false; b.vx = (Math.random() - .5) * 26; b.vy = -6 - Math.random() * 10; }); };
   requestAnimationFrame(step);
 })();
 </script>
@@ -1566,6 +1728,316 @@
 })();
 </script>
 <script>
+/* ====== Expériences : ouvrir / fermer « En savoir plus » ====== */
+document.querySelectorAll('.xp-toggle').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var xp = btn.closest('.xp'), open = !xp.classList.contains('open');
+    xp.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.querySelector('.xp-toggle-txt').textContent = open ? 'Voir moins' : 'En savoir plus';
+    if (!open) {
+      var r = xp.getBoundingClientRect();
+      if (r.top < 70) xp.scrollIntoView({ behavior: 'smooth', block: 'start' });   // revient sur la carte si on l'avait dépassée
+    }
+  });
+});
+</script>
+<script>
+/* ====== Popup de bienvenue (à chaque visite) ====== */
+(function () {
+  var box = document.getElementById('welcome'), veil = document.getElementById('wel-veil');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show() {
+    box.hidden = false; veil.hidden = false;
+    requestAnimationFrame(function () { veil.classList.add('show'); });
+    if (!calm) {
+      box.animate([{ transform: 'translateY(30px) scale(.94)', opacity: 0 }, { transform: 'translateY(-4px) scale(1.01)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }],
+        { duration: 600, easing: 'cubic-bezier(.2,.9,.3,1)' });
+      box.querySelectorAll('.wel-list li, .wel-go').forEach(function (el, i) {
+        el.animate([{ opacity: 0, transform: 'translateX(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 250 + i * 90, easing: 'ease-out', fill: 'backwards' });
+      });
+    }
+    setTimeout(function () { document.getElementById('wel-go').focus({ preventScroll: true }); }, calm ? 0 : 500);
+  }
+  function hide() {
+    if (box.hidden || hide.busy) return;
+    hide.busy = true;
+    veil.classList.remove('show');
+    var quest = document.querySelector('.quest');
+    var end = function () {
+      box.hidden = true; veil.hidden = true; hide.busy = false;
+      quest.classList.remove('hello'); void quest.offsetWidth; quest.classList.add('hello');   // la barre de quête s'illumine
+    };
+    if (calm) return end();
+    // la popup « file » vers la barre de quête
+    var a = box.getBoundingClientRect(), q = quest.getBoundingClientRect();
+    var dx = (q.left + q.width / 2) - (a.left + a.width / 2), dy = (q.top + q.height / 2) - (a.top + a.height / 2);
+    var anim = box.animate([
+      { transform: 'none', opacity: 1 },
+      { transform: 'translateY(6px) scale(.97)', opacity: 1, offset: .2 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.25)', opacity: 0 }
+    ], { duration: 600, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' });
+    anim.onfinish = function () { anim.cancel(); end(); };
+  }
+  document.getElementById('wel-go').addEventListener('click', hide);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) hide(); });
+  setTimeout(show, 700);
+})();
+
+/* ====== Easter eggs (4 cachés sur le site) ======
+   1. Cliquer 5 fois sur le logo AM        2. Cliquer sur « dispo: true » dans le bloc code
+   3. Taper « kiabi » au clavier            4. Le code Konami : ↑ ↑ ↓ ↓ ← → ← → B A */
+(function () {
+  var found = {}, TOTAL = 14;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function say(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(say.t); say.t = setTimeout(function () { t.classList.remove('show'); }, 3200);
+  }
+  function confetti(colors) {
+    if (calm) return;
+    var box = document.createElement('div'); box.className = 'egg-confetti'; box.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 60; i++) {
+      var c = document.createElement('i');
+      c.style.left = (Math.random() * 100) + 'vw';
+      c.style.background = colors[i % colors.length];
+      c.style.animationDuration = (1.8 + Math.random() * 1.6) + 's';
+      c.style.animationDelay = (Math.random() * .4) + 's';
+      c.style.setProperty('--dx', ((Math.random() - .5) * 200) + 'px');
+      c.style.setProperty('--rot', ((Math.random() - .5) * 1080) + 'deg');
+      box.appendChild(c);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 4000);
+  }
+  function egg(id, name, msg) {
+    if (found[id]) { say(msg); return; }
+    found[id] = name;
+    var n = Object.keys(found).length;
+    document.getElementById('eggs-n').textContent = n;
+    var chip = document.getElementById('q-eggs'); chip.classList.remove('pop'); void chip.offsetWidth; chip.classList.add('pop');
+    say('Easter egg ' + n + '/' + TOTAL + ' : ' + name + ' · ' + msg);
+    if (n === TOTAL) setTimeout(function () { say('Les 14 easter eggs trouvés : tu as l\'âme d\'un vrai PM !'); confetti(['#fb923c', '#fbbf24', '#2563eb', '#7c3aed', '#34d399']); }, 3400);
+  }
+
+  window.eggState = found;
+  window.foundEgg = egg; window.eggConfetti = confetti; window.eggSay = say;
+
+  // 1. logo cliqué 5 fois rapidement
+  var clicks = 0, timer;
+  document.querySelector('.logo').addEventListener('click', function () {
+    clicks++; clearTimeout(timer); timer = setTimeout(function () { clicks = 0; }, 1500);
+    if (clicks >= 5) {
+      clicks = 0;
+      var m = document.querySelector('.logo .mark'); m.classList.remove('spin'); void m.offsetWidth; m.classList.add('spin');
+      egg('logo', 'Le PM têtu', 'cliquer jusqu\'à obtenir une réponse, c\'est aussi ça la discovery.');
+    }
+  });
+
+  // 2. « dispo: true » dans le bloc code
+  var dispo = document.getElementById('dispo');
+  dispo.setAttribute('title', 'Vraiment ?');
+  dispo.addEventListener('click', function () {
+    dispo.textContent = '"toujours"';
+    egg('dispo', 'Lecteur de code', 'toujours dispo pour un café et une bonne discovery.');
+  });
+
+  // 3 et 4. au clavier : « kiabi » et le code Konami
+  var typed = '', seq = [], KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea') return;           // on ne capte pas la saisie du formulaire
+    var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    typed = (typed + (e.key.length === 1 ? k : '')).slice(-5);
+    if (typed === 'kiabi') {
+      typed = '';
+      confetti(['#2563eb', '#60a5fa', '#1d4ed8', '#ffffff', '#93c5fd']);
+      egg('kiabi', 'Fan de la marque', 'une pluie de confettis aux couleurs de KIABI.');
+    }
+    seq.push(k); seq = seq.slice(-KONAMI.length);
+    if (seq.join() === KONAMI.join()) {
+      seq = [];
+      if (window.planesTurbo) window.planesTurbo();
+      egg('konami', 'Rétro gamer', 'code Konami activé, les avions passent en mode turbo.');
+    }
+  });
+
+  // bonus pour les curieux qui ouvrent la console
+  try { console.log('%cSalut le curieux 👋 Tu fouilles dans le code ? Tu as l\'âme d\'un PM.\nTape hireAdam() ici pour une surprise, ou écris-moi : linkedin.com/in/adam-mortreu', 'color:#2563eb;font:600 14px Inter,sans-serif'); } catch (e) {}
+})();
+</script>
+<script>
+/* ====== Easter eggs (suite) : 10 de plus ======
+   5. le post-it caché sur le 1er projet      6. cliquer sur le placeur pendant le décollage
+   7. cliquer sur « En poste »                 8. appui long (2 s) sur une casquette
+   9. le mot mal écrit dans les compétences   10. cliquer 3 fois sur « 66h57 »
+  11. taper « roadmap »                       12. double-cliquer sur « En poste » (mode nuit)
+  13. taper hireAdam() dans la console        14. changer d'onglet puis revenir */
+(function () {
+  var egg = function (id, name, msg) { if (window.foundEgg) window.foundEgg(id, name, msg); };
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 5. post-it caché
+  var postit = document.getElementById('postit');
+  postit.addEventListener('click', function () {
+    var open = postit.classList.toggle('open');
+    if (open) egg('postit', 'Lecteur de post-it', 'une idée en backlog : un café avec toi ?');
+  });
+
+  // 7 et 12. « En poste » : un clic = mini frise du parcours, double-clic = mode nuit
+  var pill = document.querySelector('.pill'), pillTimer, frise;
+  pill.addEventListener('click', function () {
+    clearTimeout(pillTimer);
+    pillTimer = setTimeout(function () {
+      if (frise) frise.remove();
+      var steps = ['ARJO', 'In Motion', 'Comet', 'ADEO', 'KIABI'];
+      frise = document.createElement('div'); frise.className = 'frise'; frise.setAttribute('role', 'status');
+      frise.innerHTML = steps.map(function (t, i) {
+        return '<span style="animation-delay:' + (i * .45) + 's"' + (i === steps.length - 1 ? ' class="last"' : '') + '>' + t + '</span>' +
+               (i < steps.length - 1 ? '<span class="arrow" style="animation-delay:' + (i * .45 + .2) + 's">→</span>' : '');
+      }).join('');
+      pill.insertAdjacentElement('afterend', frise);
+      egg('frise', 'Historien express', 'tout mon parcours en 3 secondes.');
+      setTimeout(function () { if (frise) { frise.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }); setTimeout(function () { if (frise) { frise.remove(); frise = null; } }, 420); } }, 4200);
+    }, 260);
+  });
+  pill.addEventListener('dblclick', function () {
+    clearTimeout(pillTimer);
+    document.documentElement.classList.add('night');
+    egg('night', 'Oiseau de nuit', 'mode nuit activé pendant 10 secondes.');
+    setTimeout(function () { document.documentElement.classList.remove('night'); }, 10000);
+  });
+
+  // 8. appui long de 2 s sur une casquette = version dorée (sans ouvrir la carte)
+  var longFired = false;
+  document.querySelectorAll('.badge[data-card]').forEach(function (b) {
+    var t;
+    b.addEventListener('pointerdown', function () {
+      longFired = false; b.classList.add('pressing');
+      t = setTimeout(function () {
+        longFired = true; b.classList.remove('pressing'); b.classList.add('gold');
+        egg('gold', 'Collectionneur', 'casquette « ' + b.querySelector('b').textContent + ' » passée en or.');
+      }, 2000);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, function () { clearTimeout(t); b.classList.remove('pressing'); }); });
+    b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  });
+  document.addEventListener('click', function (e) {
+    if (longFired && e.target.closest && e.target.closest('.badge[data-card]')) { e.stopImmediatePropagation(); e.preventDefault(); longFired = false; }
+  }, true);
+
+  // 9. le mot mal écrit dans les compétences
+  var chip = Array.prototype.find.call(document.querySelectorAll('.skills .chips span'), function (el) { return el.textContent === 'Prototypage'; });
+  if (chip) {
+    chip.textContent = 'Prototypagee'; chip.classList.add('bugword'); chip.title = 'Hmm…';
+    chip.addEventListener('click', function () {
+      if (!chip.classList.contains('bugword')) return;
+      chip.textContent = 'Prototypage'; chip.classList.remove('bugword'); chip.title = '';
+      egg('bug', 'Chasseur de bugs', 'bien vu ! Un bon PM teste tout.');
+    });
+  }
+
+  // 10. « 66h57 » cliqué 3 fois : le compteur s'emballe
+  var stat = Array.prototype.find.call(document.querySelectorAll('.stat'), function (el) { return el.textContent.trim() === '66h57'; });
+  if (stat) {
+    var n = 0, st, running = false;
+    stat.style.cursor = 'pointer';
+    stat.addEventListener('click', function () {
+      n++; clearTimeout(st); st = setTimeout(function () { n = 0; }, 900);
+      if (n < 3 || running) return;
+      n = 0; running = true;
+      var t0 = performance.now(), up = 1100, down = 900;
+      (function tick(now) {
+        var t = now - t0, v;
+        if (t < up) v = 66 + (9999 - 66) * Math.pow(t / up, 3);
+        else if (t < up + 600) v = 9999;
+        else if (t < up + 600 + down) v = 9999 - (9999 - 66) * (1 - Math.pow(1 - (t - up - 600) / down, 3));
+        else { stat.textContent = '66h57'; running = false; return; }
+        stat.textContent = Math.round(v) + 'h';
+        requestAnimationFrame(tick);
+      })(t0);
+      egg('compteur', 'Optimiste', 'ok, j\'exagère un peu : c\'est bien 66h57.');
+    });
+  }
+
+  // 11. taper « roadmap » : une roadmap glisse depuis le bas
+  var rm = document.createElement('div');
+  rm.className = 'roadmap'; rm.setAttribute('role', 'dialog'); rm.setAttribute('aria-label', 'Roadmap secrète');
+  rm.innerHTML = '<button type="button" aria-label="Fermer">×</button><h4>Roadmap secrète</h4><ol>' +
+    '<li><b>Now</b><span>Faire grandir l\'app mobile KIABI</span></li>' +
+    '<li><b>Next</b><span>Prototyper encore plus vite avec l\'IA</span></li>' +
+    '<li><b>Later</b><span>Lancer un side project vraiment utile</span></li>' +
+    '<li><b>2028</b><span>Diplôme Innovation &amp; Design Thinking</span></li>' +
+    '<li><b>Bonus</b><span>Prendre un café avec toi</span></li></ol>';
+  document.body.appendChild(rm);
+  var rmTimer;
+  function hideRm() { rm.classList.remove('show'); }
+  rm.querySelector('button').addEventListener('click', hideRm);
+  var typed = '';
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || e.key.length !== 1) return;
+    typed = (typed + e.key.toLowerCase()).slice(-7);
+    if (typed === 'roadmap') {
+      typed = ''; rm.classList.add('show'); clearTimeout(rmTimer); rmTimer = setTimeout(hideRm, 7000);
+      egg('roadmap', 'Stratège du clavier', 'voici ma roadmap secrète.');
+    }
+  });
+
+  // 13. hireAdam() dans la console
+  window.hireAdam = function () {
+    if (window.eggConfetti) window.eggConfetti(['#2563eb', '#7c3aed', '#34d399', '#fbbf24', '#f472b6']);
+    egg('console', 'Développeur curieux', 'merci ! Écris-moi sur LinkedIn.');
+    return 'Merci ! Écris-moi : linkedin.com/in/adam-mortreu';
+  };
+
+  // 14. changer d'onglet puis revenir
+  var title = document.title;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) document.title = 'Reviens, il reste des quêtes ! ✈';
+    else {
+      document.title = title;
+      egg('onglet', 'Fidèle', 'tu es revenu, les avions t\'attendaient.');
+    }
+  });
+})();
+</script>
+<script>
+/* ====== Indices des easter eggs (clic sur le compteur) ====== */
+(function () {
+  var HINTS = [["logo", "Mon logo n'aime pas qu'on l'ignore : insiste un peu."], ["dispo", "Dans le bloc code, une valeur mérite d'être vérifiée."], ["kiabi", "Écris au clavier le nom de l'enseigne où je travaille."], ["konami", "Un vieux code de jeu vidéo : ↑ ↑ ↓ ↓ …"], ["postit", "Une idée a été oubliée sur un projet. Regarde dans les coins."], ["placeur", "Pendant le décollage, quelqu'un aimerait qu'on le remarque."], ["frise", "« En poste » cache tout mon parcours."], ["night", "« En poste », mais deux fois plus vite."], ["gold", "Les casquettes aiment qu'on reste appuyé dessus."], ["bug", "Une compétence a une faute de frappe. Un bon PM la corrige."], ["compteur", "Un chiffre clé ne demande qu'à s'emballer."], ["roadmap", "Tape le mot qui résume la vision d'un PM."], ["console", "Les développeurs savent où chercher : la console."], ["onglet", "Va voir ailleurs… puis reviens."]];
+  var box = document.getElementById('hints'), veil = document.getElementById('hints-veil'), list = document.getElementById('hints-list');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function render() {
+    var st = window.eggState || {}, n = 0;
+    list.innerHTML = HINTS.map(function (h, i) {
+      var ok = st[h[0]]; if (ok) n++;
+      return '<li class="' + (ok ? 'ok' : '') + '"><i>' + (ok ? '✓' : (i + 1)) + '</i><span>' + (ok ? '<b>' + ok + '</b> · trouvé !' : h[1]) + '</span></li>';
+    }).join('');
+    document.getElementById('hints-sub').textContent = n + ' sur ' + HINTS.length + ' trouvés. Chaque indice se transforme en badge quand tu le trouves.';
+  }
+  function open() {
+    render(); box.hidden = false; veil.hidden = false;
+    requestAnimationFrame(function () { veil.classList.add('show'); });
+    if (!calm) box.animate([{ transform: 'translateY(20px) scale(.95)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1)' });
+    box.querySelector('.h-close').focus({ preventScroll: true });
+  }
+  function close() {
+    veil.classList.remove('show');
+    var end = function () { box.hidden = true; veil.hidden = true; document.getElementById('q-eggs').focus({ preventScroll: true }); };
+    if (calm) return end();
+    var a = box.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(16px) scale(.96)', opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
+    a.onfinish = function () { a.cancel(); end(); };
+  }
+  document.getElementById('q-eggs').addEventListener('click', open);
+  box.querySelector('.h-close').addEventListener('click', close);
+  box.querySelector('.h-x').addEventListener('click', close);
+  veil.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
+})();
+</script>
+<script>
 /* ====== Apparition au scroll ====== */
 document.documentElement.classList.add('js');
 (function () {
@@ -1586,9 +2058,11 @@ document.documentElement.classList.add('js');
   var QUESTS = ['parcours', 'projets', 'stack', 'formation'];
   var NAMES = { parcours: 'Chercheur', projets: 'Analyste', stack: 'Builder', formation: 'Stratège' };
   var done = {};
-  try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { done = {}; }
+  // la progression repart de zéro à chaque chargement du site (rien n'est gardé dans le navigateur)
+  done = {};
+  try { localStorage.removeItem(KEY); } catch (e) {}
 
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function save() {}
 
   var toastTimer;
   function toast(msg) {
