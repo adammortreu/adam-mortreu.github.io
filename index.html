@@ -684,6 +684,49 @@
   .hints .h-close { margin-top: 14px; width: 100%; min-height: 46px; border: 0; border-radius: 12px; background: #0f172a; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
   .hints .h-x { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 10px; background: #f1f5f9; font-size: 20px; cursor: pointer; }
 
+  /* ====== Post-it : bouton Oui, fiche contact, boulette et avion ====== */
+  .postit { cursor: default; }
+  .postit-face { position: absolute; inset: 0; z-index: 2; border: 0; padding: 0; background: transparent; cursor: pointer; }
+  .postit.open .postit-face { display: none; }
+  .postit { overflow: hidden; contain: layout paint; transition: width .45s cubic-bezier(.22,1,.36,1), height .45s cubic-bezier(.22,1,.36,1), transform .45s cubic-bezier(.22,1,.36,1), box-shadow .3s; }
+  .postit.open { width: 230px; height: var(--pi-h, 112px); cursor: pointer; box-shadow: 0 10px 22px -8px rgba(0,0,0,.35); }
+  .postit-note { white-space: normal; width: 230px; box-sizing: border-box; transform: translateY(4px); transition: opacity .25s, transform .35s cubic-bezier(.22,1,.36,1); }
+  .postit.open .postit-note { transform: none; transition-delay: .18s; }
+  .postit.gone { visibility: hidden; }
+  .postit-yes { display: flex; width: fit-content; align-items: center; justify-content: center; margin-top: 8px; min-width: 64px; min-height: 32px; padding: 0 14px; border: 0; border-radius: 8px;
+    background: #0f172a; color: #fef08a; font: 600 13px/1 Inter, system-ui, sans-serif; cursor: pointer; animation: yesPulse 1.6s ease-in-out infinite; }
+  .postit-yes:hover { background: #1e293b; }
+  @keyframes yesPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(15,23,42,.35); } 50% { box-shadow: 0 0 0 5px rgba(15,23,42,0); } }
+  .pi-veil { position: fixed; inset: 0; z-index: 62; background: rgba(15,23,42,.4); opacity: 0; transition: opacity .35s; }
+  .pi-veil.show { opacity: 1; }
+  .pi-veil[hidden], .pi-form[hidden], .pi-ball[hidden], .pi-bin[hidden] { display: none; }
+  .pi-form { position: fixed; z-index: 63; inset: 0; margin: auto; height: fit-content; width: min(380px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: visible; box-sizing: border-box;
+    padding: 30px 22px 20px; border-radius: 4px 4px 22px 4px; background: linear-gradient(165deg, #fef9c3, #fde047); color: #422006;
+    box-shadow: 0 30px 60px -20px rgba(66,32,6,.45), 0 2px 0 rgba(0,0,0,.04); transform: rotate(-1.5deg); }
+  .pi-form.anim { will-change: transform, opacity; }
+  @media (max-height: 560px) { .pi-form { overflow: auto; } }
+  .pi-form::before { content: ''; position: absolute; top: -10px; left: 50%; width: 110px; height: 24px; margin-left: -55px; background: rgba(255,255,255,.55); transform: rotate(2deg); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .pi-form h3 { margin: 0 0 4px; font-family: var(--display); font-size: 22px; color: #422006; }
+  .pi-form p { margin: 0 0 12px; font-size: 13.5px; color: #713f12; }
+  .pi-form label { display: block; margin: 10px 0 5px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #854d0e; }
+  .pi-form input, .pi-form textarea { width: 100%; box-sizing: border-box; padding: 11px 12px; border: 0; border-bottom: 2px solid rgba(133,77,14,.35); border-radius: 8px 8px 0 0;
+    background: rgba(255,255,255,.45); color: #422006; font: inherit; font-size: 16px; outline: none; resize: vertical; }
+  .pi-form input:focus, .pi-form textarea:focus { border-bottom-color: #0f172a; background: rgba(255,255,255,.7); }
+  .pi-form .pi-err { min-height: 18px; margin: 8px 0 0; font-size: 13px; color: #b91c1c; }
+  .pi-send { margin-top: 8px; width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: #0f172a; color: #fef08a; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .15s; }
+  .pi-send:hover { transform: translateY(-1px); }
+  .pi-x { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border: 0; border-radius: 10px; background: rgba(66,32,6,.1); color: #422006; font-size: 22px; cursor: pointer; z-index: 2; }
+  .pi-ball { position: fixed; z-index: 64; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; pointer-events: none; will-change: transform;
+    background: radial-gradient(circle at 30% 30%, #fef9c3, #fde047 45%, #eab308); box-shadow: inset -4px -6px 10px rgba(133,77,14,.35), 0 8px 16px rgba(0,0,0,.2); }
+  .pi-ball::before, .pi-ball::after { content: ''; position: absolute; border-top: 2px solid rgba(133,77,14,.35); border-radius: 50%; }
+  .pi-ball::before { inset: 9px 7px 20px 12px; transform: rotate(-25deg); }
+  .pi-ball::after { inset: 22px 12px 8px 9px; transform: rotate(35deg); }
+  .pi-bin { position: fixed; z-index: 65; right: 26px; bottom: 26px; width: 74px; height: 84px; pointer-events: none; will-change: transform, opacity; }
+  .pi-bin svg { display: block; overflow: visible; }
+  .pi-bin .lid { transform-box: fill-box; transform-origin: 0% 100%; }
+  @media (max-width: 640px) { .pi-bin { right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); } }
+
   /* ====== Tablette ====== */
   @media (max-width: 900px) {
     .hero { padding: 48px 24px; gap: 40px; }
@@ -905,7 +948,7 @@
     <h2>Projets &amp; prototypes</h2>
     <button class="quest-btn" data-quest="projets" data-n="2" data-title="Tu as exploré mes projets ?" data-badge-name="Analyste" type="button"></button>
     <div class="projects">
-      <article class="project reveal"><button type="button" class="postit" id="postit" aria-label="Post-it caché"><span class="postit-note">Idée en backlog :<br>un café avec toi ?</span></button><div class="project-top"><div class="tagline">KIABI · outil PM</div><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12l5-6 5 6-5 6z"/><path d="M12 12l5-6 5 6-5 6z"/></svg></span></div><h3>Double diamant</h3><p>Outil de cadrage et de décision rapide pour les PM, inspiré de la méthode du double diamant.</p><div class="tags"><span>design thinking</span><span>prototype</span></div></article>
+      <article class="project reveal"><div class="postit" id="postit"><button type="button" class="postit-face" aria-label="Post-it caché"></button><span class="postit-note">MVP validé !<br>Prochaine étape : me contacter !<button type="button" class="postit-yes" id="postit-yes">Oui</button></span></div><div class="project-top"><div class="tagline">KIABI · outil PM</div><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12l5-6 5 6-5 6z"/><path d="M12 12l5-6 5 6-5 6z"/></svg></span></div><h3>Double diamant</h3><p>Outil de cadrage et de décision rapide pour les PM, inspiré de la méthode du double diamant.</p><div class="tags"><span>design thinking</span><span>prototype</span></div></article>
       <article class="project reveal"><div class="project-top"><div class="tagline">KIABI · IA</div><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg></span></div><h3>Agent veille &amp; opportunités</h3><p>Veille, avis stores, benchmark concurrents et radar d'opportunités pour les équipes produit.</p><div class="tags"><span>agent IA</span><span>benchmark</span></div></article>
       <article class="project reveal"><div class="project-top"><div class="tagline">KIABI · newsletter</div><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span></div><h3>La veille Hebdo</h3><p>Newsletter hebdomadaire de veille tech, IA et concurrence pour les équipes KIABI.</p><div class="tags"><span>veille</span><span>contenu</span></div></article>
       <article class="project reveal"><div class="project-top"><div class="tagline">ADEO · automatisation</div><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 10v4a3 3 0 003 3H14"/></svg></span></div><h3>Automatisation contractuelle</h3><p>Workflows Google Apps Script pour 3 types de contrats, avec validation humaine conservée et conformité RGPD.</p><div class="tags"><span>Apps Script</span><span>RGPD</span></div></article>
@@ -1020,6 +1063,22 @@
     <button type="button" class="id-close" id="id-close">Fermer</button>
   </div>
 </div>
+<div class="pi-veil" id="pi-veil" hidden></div>
+<div class="pi-form" id="pi-form" hidden role="dialog" aria-modal="true" aria-labelledby="pi-title">
+  <button type="button" class="pi-x" id="pi-x" aria-label="Fermer et jeter le post-it">×</button>
+  <h3 id="pi-title">On passe à la suite ?</h3>
+  <p>Laisse-moi ton email et un petit mot, je te réponds vite.</p>
+  <form id="pi-f" novalidate>
+    <label for="pi-mail">Ton email</label>
+    <input id="pi-mail" name="email" type="email" autocomplete="email" placeholder="prenom@exemple.com" required>
+    <label for="pi-msg">Ton message</label>
+    <textarea id="pi-msg" name="message" rows="3" placeholder="Bonjour Adam, …" required></textarea>
+    <p class="pi-err" id="pi-err" role="alert"></p>
+    <button type="submit" class="pi-send">Envoyer <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 11.5L22 3l-6.5 18-3.8-7.2z"/><path d="M22 3L11.7 13.8"/></svg></button>
+  </form>
+</div>
+<div class="pi-ball" id="pi-ball" hidden aria-hidden="true"></div>
+<div class="pi-bin" id="pi-bin" hidden aria-hidden="true"><svg viewBox="0 0 74 84" width="74" height="84"><g class="lid"><rect x="6" y="10" width="62" height="8" rx="3" fill="#64748b"/><rect x="28" y="4" width="18" height="7" rx="3" fill="#64748b"/></g><path d="M12 22h50l-5 56a6 6 0 01-6 5H23a6 6 0 01-6-5z" fill="#94a3b8"/><path d="M27 32v40M37 32v40M47 32v40" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/></svg></div>
 <div class="mail-veil" id="mail-veil" hidden></div>
 <div class="mailbox" id="mailbox" hidden role="dialog" aria-modal="true" aria-labelledby="mail-title">
   <button type="button" class="mail-x" id="mail-close" aria-label="Fermer">×</button>
@@ -1516,6 +1575,7 @@
     }, { form: 380, duration: 1250, delay: 230, ease: easeIn, done: finish });
   });
 
+  window.mailSend = function (a, b) { return send(a, b); };
   function send(from, msg) {
     if (CONTACT_EMAIL.indexOf('@') < 0) { console.warn('Configure CONTACT_EMAIL pour recevoir les messages.'); return Promise.resolve(true); }
     return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(CONTACT_EMAIL), {
@@ -1879,9 +1939,12 @@ document.querySelectorAll('.xp-toggle').forEach(function (btn) {
 
   // 5. post-it caché
   var postit = document.getElementById('postit');
-  postit.addEventListener('click', function () {
-    var open = postit.classList.toggle('open');
-    if (open) egg('postit', 'Lecteur de post-it', 'une idée en backlog : un café avec toi ?');
+  postit.querySelector('.postit-face').addEventListener('click', function () {
+    postit.classList.add('open');
+    egg('postit', 'Lecteur de post-it', 'MVP validé, prochaine étape : me contacter !');
+  });
+  postit.addEventListener('click', function (e) {
+    if (postit.classList.contains('open') && !e.target.closest('.postit-yes') && !e.target.closest('.postit-face')) postit.classList.remove('open');
   });
 
   // 7 et 12. « En poste » : un clic = mini frise du parcours, double-clic = mode nuit
@@ -2028,6 +2091,168 @@ document.querySelectorAll('.xp-toggle').forEach(function (btn) {
 (function () {
   var title = document.title;
   document.addEventListener('visibilitychange', function () { document.title = document.hidden ? 'Reviens ✈' : title; });
+})();
+</script>
+<script>
+/* ====== Post-it « MVP validé » : fiche contact, boulette à la poubelle ou avion ====== */
+(function () {
+  var yes = document.getElementById('postit-yes'), postit = document.getElementById('postit');
+  var form = document.getElementById('pi-form'), veil = document.getElementById('pi-veil'), f = document.getElementById('pi-f');
+  var ball = document.getElementById('pi-ball'), bin = document.getElementById('pi-bin'), plane = document.getElementById('mail-plane');
+  var lid = bin.querySelector('.lid'), note = postit.querySelector('.postit-note');
+  var err = document.getElementById('pi-err'), calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, busy = false;
+  var EASE_OUT = 'cubic-bezier(.22,1,.36,1)';
+  function rect(el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, top: r.top }; }
+  function say(m) { if (window.eggSay) window.eggSay(m); }
+  function kids() { return Array.prototype.filter.call(form.children, function (k) { return k.tagName !== 'SCRIPT'; }); }
+  function clear(el) { el.getAnimations().forEach(function (a) { a.cancel(); }); }
+  function tr(x, y, r, sx, sy) { return 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + r.toFixed(1) + 'deg) scale(' + sx.toFixed(3) + (sy == null ? '' : ',' + sy.toFixed(3)) + ')'; }
+
+  // Hauteur exacte du post-it ouvert (pas de saut, pas de texte qui se recompose)
+  function fitNote() { postit.style.setProperty('--pi-h', Math.ceil(note.scrollHeight) + 'px'); }
+  fitNote(); window.addEventListener('resize', fitNote);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNote);
+
+  // « Oui » : le post-it lui-même s'agrandit et devient la fiche contact
+  yes.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (busy) return;
+    var from = rect(postit);
+    form.hidden = false; veil.hidden = false;
+    postit.classList.add('gone');
+    requestAnimationFrame(function () { veil.classList.add('show'); });
+    err.textContent = '';
+    if (!calm) {
+      busy = true;
+      var to = rect(form);
+      form.classList.add('anim');
+      var grow = form.animate([
+        { transform: tr(from.x - to.x, from.y - to.y, -3, from.w / to.w, from.h / to.h) },
+        { transform: tr(0, 0, -1.5, 1, 1) }
+      ], { duration: 560, easing: EASE_OUT });
+      kids().forEach(function (k, i) {
+        k.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 220 + i * 35, easing: EASE_OUT, fill: 'backwards' });
+      });
+      grow.onfinish = function () { form.classList.remove('anim'); busy = false; document.getElementById('pi-mail').focus({ preventScroll: true }); };
+    } else document.getElementById('pi-mail').focus({ preventScroll: true });
+  });
+
+  function hideForm() {
+    form.hidden = true; veil.hidden = true; veil.classList.remove('show'); form.classList.remove('anim');
+    postit.classList.remove('open', 'gone');
+  }
+
+  // La croix : le post-it se froisse en boulette, lancée en cloche dans la poubelle
+  function trash() {
+    if (busy || form.hidden) return;
+    busy = true; veil.classList.remove('show');
+    if (calm) { hideForm(); busy = false; return; }
+    var c = rect(form), W = window.innerWidth, H = window.innerHeight, small = W < 640;
+    form.classList.add('anim');
+    var crumple = form.animate([
+      { transform: tr(0, 0, -1.5, 1, 1), opacity: 1, easing: 'cubic-bezier(.4,0,.2,1)' },
+      { transform: tr(0, 0, 10, .62, .5), opacity: 1, offset: .5, easing: 'cubic-bezier(.5,0,.75,0)' },
+      { transform: tr(0, 0, 120, .1, .1), opacity: 0 }
+    ], { duration: 460, fill: 'forwards' });
+
+    // la poubelle arrive pendant le froissage
+    bin.hidden = false;
+    var b = rect(bin);
+    bin.animate([
+      { transform: 'translateY(140%)', opacity: 0 },
+      { transform: 'translateY(0)', opacity: 1 }
+    ], { duration: 520, easing: 'cubic-bezier(.34,1.4,.64,1)', fill: 'both' });
+
+    // la boulette apparaît au cœur du post-it froissé (fondu enchaîné), puis vole en parabole
+    var sx = c.x, sy = c.y, ex = b.x - 2, ey = b.top + 6;
+    var apex = Math.max(48, Math.min(sy, ey) - (small ? 150 : 210));          // reste toujours à l'écran
+    var A = Math.min(sy, ey) - apex;
+    var T = 1050, appear = .14, frames = [];
+    frames.push({ offset: 0, transform: tr(sx, sy, 0, 2.2), opacity: 0 });
+    frames.push({ offset: appear, transform: tr(sx, sy, 30, 1), opacity: 1 });
+    var N = 48, flyEnd = .86;
+    for (var i = 1; i <= N; i++) {
+      var t = i / N, x = sx + (ex - sx) * t, y = sy + (ey - sy) * t - 4 * A * t * (1 - t);
+      frames.push({ offset: appear + (flyEnd - appear) * t, transform: tr(x, y, 30 + 600 * t, 1 - .25 * t), opacity: 1 });
+    }
+    frames.push({ offset: 1, transform: tr(ex, ey + 46, 680, .7), opacity: 1 });   // tombe derrière la paroi
+    ball.hidden = false;
+    var fly = ball.animate(frames, { duration: T, delay: 300, easing: 'linear', fill: 'both' });
+
+    // le couvercle s'ouvre juste avant l'arrivée, se referme ensuite
+    lid.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-42deg)' }], { duration: 260, delay: 300 + T * .6, easing: EASE_OUT, fill: 'both' });
+    crumple.onfinish = function () { crumple.cancel(); form.hidden = true; veil.hidden = true; form.classList.remove('anim'); };
+    fly.onfinish = function () {
+      ball.hidden = true; fly.cancel();
+      lid.animate([{ transform: 'rotate(-42deg)' }, { transform: 'rotate(6deg)', offset: .55 }, { transform: 'rotate(-2deg)', offset: .8 }, { transform: 'rotate(0)' }], { duration: 420, easing: 'ease-out', fill: 'forwards' });
+      bin.animate([{ transform: 'none' }, { transform: 'translateY(3px) scale(1.05,.95)' }, { transform: 'none' }], { duration: 300, easing: 'ease-out', composite: 'add' });
+      setTimeout(function () {
+        var out = bin.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(140%)', opacity: 0 }], { duration: 440, easing: 'cubic-bezier(.55,0,.75,.2)', fill: 'forwards' });
+        out.onfinish = function () { bin.hidden = true; clear(bin); clear(lid); hideForm(); busy = false; };
+      }, 650);
+      // le post-it réapparaît, refermé, à sa place
+      postit.classList.remove('open', 'gone');
+      postit.animate([{ opacity: 0, transform: 'rotate(8deg) scale(.6)' }, { opacity: 1, transform: 'rotate(8deg) scale(1)' }], { duration: 380, easing: 'cubic-bezier(.34,1.4,.64,1)' });
+    };
+  }
+  document.getElementById('pi-x').addEventListener('click', trash);
+  veil.addEventListener('click', trash);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !form.hidden) trash(); });
+
+  // Envoi : le post-it se plie en avion en papier et s'envole
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var from = f.email.value.trim(), msg = f.message.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(from)) { err.textContent = 'Ajoute une adresse email valide.'; f.email.focus(); return; }
+    if (msg.length < 2) { err.textContent = 'Écris un petit message.'; f.message.focus(); return; }
+    busy = true;
+    if (document.activeElement) document.activeElement.blur();   // ferme le clavier mobile avant l'envol
+    var sending = window.mailSend ? window.mailSend(from, msg) : Promise.resolve(true);
+    var done = function () {
+      busy = false;
+      sending.then(function (ok) {
+        if (ok) { f.reset(); say('Message envoyé ✈  Je te réponds vite !'); }
+        else say('Oups, l\'envoi n\'a pas marché. Réessaie dans un instant.');
+      });
+    };
+    veil.classList.remove('show');
+    if (calm) { hideForm(); return done(); }
+    var c = rect(form), W = window.innerWidth, H = window.innerHeight;
+    form.classList.add('anim');
+    // pliage : on écrase en losange puis on rétrécit vers le centre
+    var fold = form.animate([
+      { transform: tr(0, 0, -1.5, 1, 1), opacity: 1, easing: 'cubic-bezier(.4,0,.2,1)' },
+      { transform: tr(0, 0, -12, .55, .32), opacity: 1, offset: .5, easing: 'cubic-bezier(.5,0,.75,0)' },
+      { transform: tr(0, 0, -35, .12, .1), opacity: 0 }
+    ], { duration: 480, fill: 'forwards' });
+    kids().forEach(function (k) { k.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); });
+
+    // trajectoire : petit élan vers le bas, puis grande courbe qui sort en haut à droite
+    var steps = 64, pts = [], ex = W + 80, ey = -90;
+    for (var i = 0; i <= steps; i++) {
+      var t = i / steps, k = t * t * (3 - 2 * t) * .35 + t * t * .65;   // accélération douce
+      var x = c.x + (ex - c.x) * k;
+      var y = c.y + (ey - c.y) * k * k + 40 * Math.sin(Math.min(1, k * 2.2) * Math.PI);
+      pts.push({ x: x, y: y, s: 1.1 - .4 * k });
+    }
+    var ang = function (j) { var a = pts[Math.max(0, j - 2)], b = pts[Math.min(steps, j + 2)]; return Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 22; };
+    var frames = [
+      { offset: 0, transform: tr(c.x, c.y, ang(0) - 90, .2), opacity: 0, easing: 'cubic-bezier(.34,1.5,.64,1)' },
+      { offset: .2, transform: tr(c.x, c.y, ang(0), 1.1), opacity: 1 },
+      { offset: .28, transform: tr(c.x, c.y, ang(0), 1.1), opacity: 1 }
+    ];
+    for (var j = 1; j <= steps; j++) frames.push({ offset: .28 + .72 * j / steps, transform: tr(pts[j].x, pts[j].y, ang(j), pts[j].s), opacity: 1 });
+    plane.style.zIndex = 66; plane.hidden = false;
+    var fly = plane.animate(frames, { duration: 1700, delay: 240, easing: 'linear', fill: 'both' });
+    fold.onfinish = function () { fold.cancel(); kids().forEach(clear); form.hidden = true; veil.hidden = true; form.classList.remove('anim'); };
+    fly.onfinish = function () {
+      plane.hidden = true; fly.cancel(); plane.style.zIndex = '';
+      hideForm();
+      postit.animate([{ opacity: 0, transform: 'rotate(8deg) scale(.6)' }, { opacity: 1, transform: 'rotate(8deg) scale(1)' }], { duration: 380, easing: 'cubic-bezier(.34,1.4,.64,1)' });
+      done();
+    };
+  });
 })();
 </script>
 <script>
